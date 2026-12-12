@@ -15,6 +15,8 @@ import net.minecraft.world.level.chunk.LevelChunkSection;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 @Tag("unit")
 @Timeout(value = 10, unit = TimeUnit.SECONDS)
@@ -42,32 +44,33 @@ final class SculkChunkPacketEncodingPipelineJUnitTest {
         }
     }
 
-    @Test
-    void eligiblePacketProbesSerialThenParallelWithIdenticalBytes() {
+    @ParameterizedTest(name = "{0} workers: identical bytes with {1} parallel probes")
+    @CsvSource({"1, 0", "2, 1"})
+    void largePacketUsesParallelProbesOnlyWithEnoughWorkers(
+        final int workers,
+        final int expectedProbes
+    ) {
         byte[][] payloads = new byte[8][];
         for (int index = 0; index < payloads.length; index++) {
             payloads[index] = payload(16 * 1024, index + 1);
         }
         byte[] expected = concatenate(payloads);
-        SculkLogicalServerParallelRuntimeManager manager =
-            new SculkLogicalServerParallelRuntimeManager("packet-probe");
-        SculkLogicalServerParallelRuntime runtime = manager.startSession("26.2");
-        try {
+        try (var runtime = new SculkLogicalServerParallelRuntime(
+            "packet-probe", "26.2", Thread.currentThread(), workers, 8, TimeUnit.MILLISECONDS.toNanos(2)
+        )) {
             for (int attempt = 0; attempt < 2; attempt++) {
                 ByteBuf output = Unpooled.wrappedBuffer(new byte[expected.length]).clear();
-                SculkChunkPacketEncodingPipeline.extractChunkData(
+                SculkChunkPacketEncodingPipeline.encodeChunkData(
                     new FriendlyByteBuf(output),
-                    chunk(payloads)
+                    chunk(payloads),
+                    runtime
                 );
                 assertArrayEquals(expected, output.array());
+                assertEquals(0, runtime.inFlightTaskCount());
+                assertEquals(expectedProbes, runtime.chunkPacketSerialEncodeCount());
+                assertEquals(attempt * expectedProbes, runtime.chunkPacketParallelEncodeCount());
+                assertEquals(attempt * expectedProbes, runtime.detachedBatchCount());
             }
-
-            assertEquals(1L, runtime.chunkPacketSerialEncodeCount());
-            assertEquals(1L, runtime.chunkPacketParallelEncodeCount());
-            assertEquals(1L, runtime.detachedBatchCount());
-            assertEquals(0, runtime.inFlightTaskCount());
-        } finally {
-            manager.stopSession();
         }
     }
 

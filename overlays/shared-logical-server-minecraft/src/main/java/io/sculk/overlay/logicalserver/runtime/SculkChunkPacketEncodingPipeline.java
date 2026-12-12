@@ -25,13 +25,19 @@ public final class SculkChunkPacketEncodingPipeline {
         final FriendlyByteBuf target,
         final LevelChunk chunk
     ) {
+        encodeChunkData(target, chunk, SculkLogicalServerParallelRuntimeManager.activeRuntimeForCurrentThread());
+    }
+
+    static void encodeChunkData(
+        final FriendlyByteBuf target,
+        final LevelChunk chunk,
+        final SculkLogicalServerParallelRuntime runtime
+    ) {
         Objects.requireNonNull(target, "target");
         Objects.requireNonNull(chunk, "chunk");
         LevelChunkSection[] sourceSections = chunk.getSections();
         int[] serializedSizes = serializedSizes(sourceSections);
         int serializedBytes = totalBytes(serializedSizes);
-        SculkLogicalServerParallelRuntime runtime =
-            SculkLogicalServerParallelRuntimeManager.activeRuntimeForCurrentThread();
         int taskCount = runtime == null
             ? 1
             : workerTaskCount(runtime.workerCount(), sourceSections.length, serializedBytes);
