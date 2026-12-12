@@ -48,6 +48,15 @@ directories, including those accidentally tracked. This does not certify the
 repository's history. Public CI checks the committed index boundary. Branch and
 tag protection files are templates until applied and verified on the actual host.
 
+## Commit and push times
+
+Schedule maintainer commits and pushes separately at five-minute boundaries
+in Europe/Warsaw. The minute must be divisible by five and the second must
+be zero. Complete the checks first. If a slot is missed, wait for the next one.
+Use the same slot for the author and committer timestamps of a new commit.
+Record the actual local push start and completion times. GitHub records the
+remote event on its own clock after receiving the update.
+
 ## Commit-derived local file dates
 
 The maintainer records local file dates from complete Git history after a
@@ -56,13 +65,11 @@ both creation and modification dates requires a compatible Windows file system.
 
 For each selected tracked regular file:
 
-- Modification time is the committer timestamp of the last commit changing its
+- Creation and last modification times both use the committer timestamp of the last commit changing its
   path's blob or mode against that commit's first parent. A merge that introduces
   a change records the integration commit.
-- Creation time is the committer timestamp of the first commit of the file's
-  current lineage. A unique exact-content, exact-mode rename preserves that
-  origin. Copying, deletion followed by recreation, or renaming with edits starts
-  a new lineage. Ambiguous renames or conflicting merge origins require review.
+- A rename uses the commit that introduced the new path. Ambiguous renames
+  or conflicting merge origins require review.
 - Default scope covers present files changed by HEAD. The explicit `all` scope
   covers every present public tracked file, including after checkout or merge.
 - Filesystem timestamps are a local projection of recorded history, not proof of
@@ -77,8 +84,8 @@ hard links, dirty tracked files, custom content filters, and shallow history blo
 application.
 
 Git pushes transmit objects and refs, not Windows creation or modification times.
-Before an authorised push, verify the complete selected source and its metadata;
-do not replace file dates with the network operation's time. Record actual dispatch
+Before an authorised push, verify the selected source and the dates of the
+changed files. Preserve those dates during the push. Record actual dispatch
 and completion separately. After a clone, the same local policy and complete
 history are needed to reconstruct file dates. A remote receive timestamp cannot
 be inferred from a local completion time.

@@ -1,6 +1,7 @@
 import java.security.MessageDigest
 import java.nio.file.Files
 import java.nio.file.LinkOption
+import java.nio.file.Path
 import java.nio.file.attribute.BasicFileAttributes
 import java.util.Properties
 import java.util.zip.ZipFile
@@ -243,6 +244,22 @@ subprojects {
     tasks.withType<JavaCompile>().configureEach {
         options.encoding = "UTF-8"
         options.release.set(sculkJavaVersion)
+    }
+
+    tasks.withType<Test>().configureEach {
+        // On macOS the system temporary directory can traverse the /var symlink.
+        val temporaryRoot = providers.systemProperty("java.io.tmpdir").get()
+        systemProperty("java.io.tmpdir", Path.of(temporaryRoot).toRealPath().toString())
+    }
+
+    tasks.register("resolveCiDependencies") {
+        group = "verification"
+        description = "Resolves the locked build and test dependencies before CI verification."
+        val classpaths = listOf("compileClasspath", "runtimeClasspath", "testCompileClasspath", "testRuntimeClasspath")
+            .map { configurations.named(it) }
+        doLast {
+            classpaths.forEach { it.get().resolve() }
+        }
     }
 
     tasks.withType<Jar>().configureEach {

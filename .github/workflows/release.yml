@@ -42,6 +42,8 @@ jobs:
         with:
           node-version: "22"
       - uses: gradle/actions/setup-gradle@9c971963bec38e04b3d30dcc455b5382be2fdbfb # v6
+      - name: Resolve verified dependencies
+        run: node scripts/resolve-ci-dependencies.mjs
       - name: Verify tools, source and publication evidence
         run: |
           chmod +x ./gradlew

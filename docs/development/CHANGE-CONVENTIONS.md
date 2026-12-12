@@ -35,8 +35,10 @@ feat(installer): install all versions with launcher profiles
 docs(policy): define publication boundaries and file dates
 ```
 
-Explain a non-obvious reason, compatibility impact, and actual validation in a
-body separated by a blank line. Do not invent test results. A breaking public
+Write a concise body separated by a blank line. Explain the problem, the
+observable change and any compatibility impact. State which checks ran and
+identify any material gaps. Match the subject and body to the final staged
+diff. A breaking public
 contract uses `!`, for example `feat(installer)!: change server destinations`,
 and requires a `BREAKING CHANGE: ...` explanation and migration guidance.
 Do not describe a behaviour change as a refactor. Avoid `update files`, `fix bugs`,
