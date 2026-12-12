@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "expectedResolvedPatchContractSha256": "b3d23d5d0ff39138a1e3b0bed4c663242c5d07821ec453ccb6642eb21da00960",
+  "overlaySourceRoots": [
+    "overlays/shared-logical-server/src/main/java",
+    "overlays/shared-logical-server-minecraft/src/main/java",
+    "overlays/shared-integrated-server/src/main/java",
+    "overlays/components/integrated-logical-server/26.4/src/main/java"
+  ],
+  "render": {
+    "rendererApi": "none",
+    "backendIdentity": "none",
+    "shaderDialects": [],
+    "features": {
+      "world-supersampling": "unsupported",
+      "distant-rendering": "unsupported",
+      "terrain-texture-sampling": "unsupported",
+      "extended-distance-section-fade": "unsupported"
+    }
+  },
+  "overlayAbi": {
+    "screenAccess": "none",
+    "chunkPacketAccessor": "none",
+    "windowIconResources": "none",
+    "meshQueue": "none"
+  }
+}

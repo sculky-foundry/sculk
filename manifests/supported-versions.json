@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "versions": [
+    {
+      "id": "26.1",
+      "minecraftVersionPattern": "^26\\.1$",
+      "releaseOnly": true,
+      "sculkVersion": "1.0.0",
+      "installerStatus": "supported",
+      "installerDescription": "Supported Sculk release target.",
+      "targets": ["client", "server"],
+      "targetCompositions": {
+        "client": [
+          {
+            "component": "client-frontend",
+            "patchSet": "patches/client/26.1"
+          },
+          {
+            "component": "integrated-logical-server",
+            "patchSet": "patches/components/integrated-logical-server/26.1"
+          }
+        ],
+        "server": [
+          {
+            "component": "dedicated-logical-server",
+            "patchSet": "patches/server/26.1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "26.1.1",
+      "minecraftVersionPattern": "^26\\.1\\.1$",
+      "releaseOnly": true,
+      "sculkVersion": "1.0.0",
+      "installerStatus": "supported",
+      "installerDescription": "Supported Sculk release target.",
+      "targets": ["client", "server"],
+      "targetCompositions": {
+        "client": [
+          {
+            "component": "client-frontend",
+            "patchSet": "patches/client/26.1.1"
+          },
+          {
+            "component": "integrated-logical-server",
+            "patchSet": "patches/components/integrated-logical-server/26.1.1"
+          }
+        ],
+        "server": [
+          {
+            "component": "dedicated-logical-server",
+            "patchSet": "patches/server/26.1.1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "26.1.2",
+      "minecraftVersionPattern": "^26\\.1\\.2$",
+      "releaseOnly": true,
+      "sculkVersion": "1.0.0",
+      "installerStatus": "supported",
+      "installerDescription": "Supported Sculk release target.",
+      "targets": ["client", "server"],
+      "targetCompositions": {
+        "client": [
+          {
+            "component": "client-frontend",
+            "patchSet": "patches/client/26.1.2"
+          },
+          {
+            "component": "integrated-logical-server",
+            "patchSet": "patches/components/integrated-logical-server/26.1.2"
+          }
+        ],
+        "server": [
+          {
+            "component": "dedicated-logical-server",
+            "patchSet": "patches/server/26.1.2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "26.2",
+      "minecraftVersionPattern": "^26\\.2$",
+      "releaseOnly": true,
+      "sculkVersion": "1.0.0",
+      "installerStatus": "supported",
+      "installerDescription": "Supported Sculk release target.",
+      "targets": ["client", "server"],
+      "targetCompositions": {
+        "client": [
+          {
+            "component": "client-frontend",
+            "patchSet": "patches/client/26.2"
+          },
+          {
+            "component": "integrated-logical-server",
+            "patchSet": "patches/components/integrated-logical-server/26.2"
+          }
+        ],
+        "server": [
+          {
+            "component": "dedicated-logical-server",
+            "patchSet": "patches/server/26.2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "26.3",
+      "minecraftVersionPattern": "^26\\.3$",
+      "officialSourceVersion": "26.3",
+      "releaseOnly": true,
+      "sculkVersion": "1.0.0",
+      "installerStatus": "supported",
+      "installerDescription": "Previous stable Sculk release target.",
+      "targets": ["client", "server"],
+      "targetCompositions": {
+        "client": [
+          {
+            "component": "client-frontend",
+            "patchSet": "patches/client/26.3"
+          },
+          {
+            "component": "integrated-logical-server",
+            "patchSet": "patches/components/integrated-logical-server/26.3"
+          }
+        ],
+        "server": [
+          {
+            "component": "dedicated-logical-server",
+            "patchSet": "patches/server/26.3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "26.4",
+      "minecraftVersionPattern": "^26\\.4$",
+      "officialSourceVersion": "26.4",
+      "releaseOnly": true,
+      "sculkVersion": "1.0.0",
+      "installerStatus": "recommended",
+      "installerDescription": "Current Sculk release target.",
+      "targets": ["client", "server"],
+      "targetCompositions": {
+        "client": [
+          {
+            "component": "client-frontend",
+            "patchSet": "patches/client/26.4"
+          },
+          {
+            "component": "integrated-logical-server",
+            "patchSet": "patches/components/integrated-logical-server/26.4"
+          }
+        ],
+        "server": [
+          {
+            "component": "dedicated-logical-server",
+            "patchSet": "patches/server/26.4"
+          }
+        ]
+      }
+    }
+  ]
+}

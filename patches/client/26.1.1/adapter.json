@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "expectedResolvedPatchContractSha256": "0cb83bf166a2ca300e9bb7ba59526b8049182e12ce1b2f590f98441c66d814e7",
+  "overlaySourceRoots": [
+    "overlays/shared-client-core/src/main/java",
+    "overlays/shared-client/src/main/java",
+    "overlays/adapters/client/active-text/with-parameters/src/main/java",
+    "overlays/adapters/client/advancement/display-info-getters/src/main/java",
+    "overlays/client/26.1.1/src/main/java",
+    "overlays/adapters/client/chunk/legacy-buffer/src/main/java",
+    "overlays/adapters/client/window-icon/pack-resources/src/main/java",
+    "overlays/adapters/client/mesh/compile-task-dynamic-queue/src/main/java",
+    "overlays/adapters/client/render/blaze3d-26.1/src/main/java"
+  ],
+  "render": {
+    "rendererApi": "blaze3d-pipeline",
+    "backendIdentity": "unknown",
+    "shaderDialects": [
+      "glsl-150",
+      "glsl-330"
+    ],
+    "features": {
+      "world-supersampling": "experimental",
+      "distant-rendering": "experimental",
+      "terrain-texture-sampling": "experimental",
+      "extended-distance-section-fade": "unsupported"
+    }
+  },
+  "overlayAbi": {
+    "screenAccess": "minecraft-screen-field",
+    "chunkPacketAccessor": "get-chunk-data",
+    "windowIconResources": "pack-resources",
+    "meshQueue": "compile-task-dynamic-queue"
+  }
+}

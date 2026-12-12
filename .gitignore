@@ -1,0 +1,49 @@
+# All dot directories are local, at any depth. Root .github is the explicit CI exception.
+.*/
+!/.github/
+/.github/**/.*/
+
+# Local agent configuration and working notes; never publish with source.
+/.agents/
+/.codex/
+/AGENTS.md
+/.assets/
+/.assets-*.tmp
+
+/.cache/
+/.generated/
+/.gradle/
+/.idea/
+/.obsidian/
+/.secrets/
+/.vscode/
+/_/
+
+**/build/
+
+# Local-only supplied UI inputs; never include them in source or release archives.
+/patches/client/*/font/MinecraftFive-Regular.ttf
+/patches/client/*/font/MinecraftFive-Bold.ttf
+/patches/client/*/menu-theme/
+/patches/client/*/resource-pack/
+
+*.bak
+*.class
+*.hprof
+*.iml
+*.ipr
+*.iws
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.jfr
+*.log
+*.private.pem
+*.tmp
+
+*release-ed25519-private*.pem
+*release-private-key*.pem
+*release-signing-key*.pem
+
+# Private environment configuration at any depth.
+.env
+.env.*

@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "steps": [
+    {
+      "id": "strip-mojang-signatures",
+      "type": "stripSignatures",
+      "description": "Remove Mojang jar signature metadata from the composed client runtime."
+    },
+    {
+      "id": "inject-integrated-logical-server-runtime-contract",
+      "type": "copyOwnedFile",
+      "source": "runtime-contract.sculk-patch",
+      "target": "META-INF/sculk/integrated-logical-server-runtime-contract.sculk-patch",
+      "description": "Inject the Sculk-owned integrated logical-server runtime contract."
+    },
+    {
+      "id": "inject-integrated-logical-server-runtime-metadata",
+      "type": "copyOwnedFile",
+      "source": "runtime.properties",
+      "target": "META-INF/sculk/integrated-logical-server-runtime.properties",
+      "description": "Inject the integrated logical-server component metadata."
+    },
+    {
+      "id": "inject-integrated-logical-server-marker-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/integrated/SculkIntegratedServerMarker.class",
+      "target": "io/sculk/overlay/integrated/SculkIntegratedServerMarker.class",
+      "description": "Inject the internal integrated logical-server marker."
+    },
+    {
+      "id": "inject-integrated-logical-server-runtime-bootstrap-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/integrated/runtime/SculkIntegratedServerRuntimeBootstrap.class",
+      "target": "io/sculk/overlay/integrated/runtime/SculkIntegratedServerRuntimeBootstrap.class",
+      "description": "Inject the integrated logical-server runtime bootstrap."
+    },
+    {
+      "id": "inject-integrated-logical-server-runtime-context-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/integrated/runtime/SculkIntegratedServerRuntimeContext.class",
+      "target": "io/sculk/overlay/integrated/runtime/SculkIntegratedServerRuntimeContext.class",
+      "description": "Inject the integrated logical-server runtime context."
+    },
+    {
+      "id": "inject-logical-server-parallel-runtime-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime.class",
+      "description": "Inject the shared bounded logical-server parallel runtime."
+    },
+    {
+      "id": "inject-logical-server-parallel-runtime-admission-managed-task-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime$AdmissionManagedTask.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime$AdmissionManagedTask.class",
+      "description": "Inject the admission cleanup contract owned by the shared logical-server runtime."
+    },
+    {
+      "id": "inject-logical-server-parallel-runtime-admission-future-task-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime$AdmissionFutureTask.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime$AdmissionFutureTask.class",
+      "description": "Inject the admission-aware future task owned by the shared logical-server runtime."
+    },
+    {
+      "id": "inject-logical-server-adaptive-parallel-policy-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy.class",
+      "description": "Inject the hysteretic adaptive parallelism policy."
+    },
+    {
+      "id": "inject-logical-server-adaptive-parallel-mode-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy$PreferredMode.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy$PreferredMode.class",
+      "description": "Inject the adaptive parallelism mode state."
+    },
+    {
+      "id": "inject-logical-server-adaptive-parallel-metrics-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy$MetricsSnapshot.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy$MetricsSnapshot.class",
+      "description": "Inject immutable adaptive parallelism metrics snapshots."
+    },
+    {
+      "id": "inject-logical-server-chunk-priority-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerChunkPriority.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerChunkPriority.class",
+      "description": "Inject primitive stable owner-thread chunk-send priority selection shared by both logical-server components."
+    },
+    {
+      "id": "inject-logical-server-player-chunk-send-pipeline-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkPlayerChunkSendPipeline.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkPlayerChunkSendPipeline.class",
+      "description": "Inject the owner-thread PlayerChunkSender adapter used by the shared logical-server runtime."
+    },
+    {
+      "id": "inject-logical-server-chunk-packet-encoding-pipeline-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkChunkPacketEncodingPipeline.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkChunkPacketEncodingPipeline.class",
+      "description": "Inject bounded adaptive packet-section serialisation shared by both logical-server components."
+    },
+    {
+      "id": "inject-logical-server-diagnostics-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerDiagnostics.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerDiagnostics.class",
+      "description": "Inject structured, rate-limited logical-server runtime diagnostics."
+    },
+    {
+      "id": "inject-logical-server-parallel-runtime-manager-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntimeManager.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntimeManager.class",
+      "description": "Inject the shared logical-server session manager."
+    },
+    {
+      "id": "inject-logical-server-runtime-state-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerRuntimeState.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerRuntimeState.class",
+      "description": "Inject the logical-server runtime lifecycle state."
+    },
+    {
+      "id": "inject-logical-server-work-disposition-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerWorkDisposition.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerWorkDisposition.class",
+      "description": "Inject explicit logical-server work admission results."
+    },
+    {
+      "id": "logical-server-view-distance-64-ceiling",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/ChunkMap.class",
+      "methodName": "setServerViewDistance",
+      "methodDescriptor": "(I)V",
+      "expectedOpcode": "bipush",
+      "expectedValue": 32,
+      "replacementValue": 64,
+      "expectedOffset": 2,
+      "description": "Raise the logical-server view-distance clamp to match the client control ceiling."
+    },
+    {
+      "id": "logical-server-player-ticket-radius-64",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/DistanceManager.class",
+      "methodName": "<init>",
+      "methodDescriptor": "(Lnet/minecraft/world/level/TicketStorage;Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;)V",
+      "expectedOpcode": "bipush",
+      "expectedValue": 32,
+      "replacementValue": 64,
+      "expectedOffset": 35,
+      "description": "Widen the player-ticket graph so view distances above 32 retain truthful ticket levels."
+    },
+    {
+      "id": "logical-server-chunk-level-generation-base-65",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "generationStatus",
+      "methodDescriptor": "(I)Lnet/minecraft/world/level/chunk/status/ChunkStatus;",
+      "expectedOpcode": "bipush",
+      "expectedValue": 33,
+      "replacementValue": 65,
+      "expectedOffset": 1,
+      "description": "Shift the generation-status base with the widened player-ticket radius."
+    },
+    {
+      "id": "logical-server-chunk-level-status-base-65",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "byStatus",
+      "methodDescriptor": "(Lnet/minecraft/world/level/chunk/status/ChunkStatus;)I",
+      "expectedOpcode": "bipush",
+      "expectedValue": 33,
+      "replacementValue": 65,
+      "expectedOffset": 0,
+      "description": "Shift chunk-status level conversion with the widened player-ticket radius."
+    },
+    {
+      "id": "logical-server-full-status-entity-threshold-63",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "fullStatus",
+      "methodDescriptor": "(I)Lnet/minecraft/server/level/FullChunkStatus;",
+      "expectedOpcode": "bipush",
+      "expectedValue": 31,
+      "replacementValue": 63,
+      "expectedOffset": 1,
+      "description": "Preserve the entity-ticking threshold relative to the shifted chunk-level base."
+    },
+    {
+      "id": "logical-server-full-status-block-threshold-64",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "fullStatus",
+      "methodDescriptor": "(I)Lnet/minecraft/server/level/FullChunkStatus;",
+      "expectedOpcode": "bipush",
+      "expectedValue": 32,
+      "replacementValue": 64,
+      "expectedOffset": 11,
+      "description": "Preserve the block-ticking threshold relative to the shifted chunk-level base."
+    },
+    {
+      "id": "logical-server-full-status-border-threshold-65",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "fullStatus",
+      "methodDescriptor": "(I)Lnet/minecraft/server/level/FullChunkStatus;",
+      "expectedOpcode": "bipush",
+      "expectedValue": 33,
+      "replacementValue": 65,
+      "expectedOffset": 21,
+      "description": "Preserve the full-chunk border threshold relative to the shifted chunk-level base."
+    },
+    {
+      "id": "logical-server-full-status-inaccessible-level-65",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "byStatus",
+      "methodDescriptor": "(Lnet/minecraft/server/level/FullChunkStatus;)I",
+      "expectedOpcode": "bipush",
+      "expectedValue": 33,
+      "replacementValue": 65,
+      "expectedOffset": 56,
+      "description": "Preserve full-status-to-level conversion for inaccessible chunks."
+    },
+    {
+      "id": "logical-server-full-status-block-level-64",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "byStatus",
+      "methodDescriptor": "(Lnet/minecraft/server/level/FullChunkStatus;)I",
+      "expectedOpcode": "bipush",
+      "expectedValue": 32,
+      "replacementValue": 64,
+      "expectedOffset": 61,
+      "description": "Preserve full-status-to-level conversion for block-ticking chunks."
+    },
+    {
+      "id": "logical-server-full-status-entity-level-63",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "byStatus",
+      "methodDescriptor": "(Lnet/minecraft/server/level/FullChunkStatus;)I",
+      "expectedOpcode": "bipush",
+      "expectedValue": 31,
+      "replacementValue": 63,
+      "expectedOffset": 66,
+      "description": "Preserve full-status-to-level conversion for entity-ticking chunks."
+    },
+    {
+      "id": "logical-server-entity-ticking-level-63",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "isEntityTicking",
+      "methodDescriptor": "(I)Z",
+      "expectedOpcode": "bipush",
+      "expectedValue": 31,
+      "replacementValue": 63,
+      "expectedOffset": 1,
+      "description": "Keep entity-ticking classification aligned with the widened level graph."
+    },
+    {
+      "id": "logical-server-block-ticking-level-64",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "isBlockTicking",
+      "methodDescriptor": "(I)Z",
+      "expectedOpcode": "bipush",
+      "expectedValue": 32,
+      "replacementValue": 64,
+      "expectedOffset": 1,
+      "description": "Keep block-ticking classification aligned with the widened level graph."
+    },
+    {
+      "id": "logical-server-chunk-level-max-base-65",
+      "type": "bytecodeReplaceExactIntConstant",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "<clinit>",
+      "methodDescriptor": "()V",
+      "expectedOpcode": "bipush",
+      "expectedValue": 33,
+      "replacementValue": 65,
+      "expectedOffset": 24,
+      "description": "Expand MAX_LEVEL so dependent queue dimensions follow the widened level graph."
+    },
+    {
+      "id": "logical-server-chunk-send-priority-selection",
+      "type": "bytecodeReplaceExactPlayerChunkSelection",
+      "targetClass": "net/minecraft/server/network/PlayerChunkSender.class",
+      "methodName": "collectChunksToSend",
+      "methodDescriptor": "(Lnet/minecraft/server/level/ChunkMap;Lnet/minecraft/world/level/ChunkPos;)Ljava/util/List;",
+      "expectedClassSha256": "e0234c1c964e62bf6af1eaba79a190d518da9f44ee7cf60cec5f26f2cbfba750",
+      "pendingChunksFieldName": "pendingChunks",
+      "pendingChunksFieldDescriptor": "Lit/unimi/dsi/fastutil/longs/LongSet;",
+      "memoryConnectionFieldName": "memoryConnection",
+      "memoryConnectionFieldDescriptor": "Z",
+      "batchQuotaFieldName": "batchQuota",
+      "batchQuotaFieldDescriptor": "F",
+      "replacementStaticOwner": "io/sculk/overlay/logicalserver/runtime/SculkPlayerChunkSendPipeline",
+      "replacementStaticName": "collectChunksToSend",
+      "replacementStaticDescriptor": "(Lit/unimi/dsi/fastutil/longs/LongSet;ZFLnet/minecraft/server/level/ChunkMap;Lnet/minecraft/world/level/ChunkPos;)Ljava/util/List;",
+      "description": "Replace boxed chunk-send ranking with exact primitive owner-thread selection while retaining chunk lookup, removal, and sending on that owner thread."
+    },
+    {
+      "id": "logical-server-chunk-packet-section-encoding",
+      "type": "bytecodeReplaceExactInvoke",
+      "targetClass": "net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.class",
+      "methodName": "<init>",
+      "methodDescriptor": "(Lnet/minecraft/world/level/chunk/LevelChunk;)V",
+      "expectedInvokeOpcode": "invokestatic",
+      "expectedInvokeOwner": "net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData",
+      "expectedInvokeName": "extractChunkData",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/network/FriendlyByteBuf;Lnet/minecraft/world/level/chunk/LevelChunk;)V",
+      "expectedInvokeOffset": 70,
+      "replacementStaticOwner": "io/sculk/overlay/logicalserver/runtime/SculkChunkPacketEncodingPipeline",
+      "replacementStaticName": "extractChunkData",
+      "replacementStaticDescriptor": "(Lnet/minecraft/network/FriendlyByteBuf;Lnet/minecraft/world/level/chunk/LevelChunk;)V",
+      "description": "Snapshot packet sections on the owner thread, serialise eligible detached copies on bounded workers, and concatenate byte-identical ranges in vanilla order."
+    },
+    {
+      "id": "hook-integrated-server-tick-commit-drain",
+      "type": "bytecodeHook",
+      "targetClass": "net/minecraft/client/server/IntegratedServer.class",
+      "methodName": "tickServer",
+      "methodDescriptor": "(Ljava/util/function/BooleanSupplier;)V",
+      "hookClass": "io/sculk/overlay/integrated/runtime/SculkIntegratedServerRuntimeBootstrap",
+      "hookMethodName": "drainParallelRuntime",
+      "hookMethodDescriptor": "()V",
+      "description": "Commit prepared logical-server work in stable order on the integrated server owner thread."
+    },
+    {
+      "id": "hook-integrated-server-runtime-stop",
+      "type": "bytecodeHook",
+      "targetClass": "net/minecraft/client/server/IntegratedServer.class",
+      "methodName": "stopServer",
+      "methodDescriptor": "()V",
+      "hookClass": "io/sculk/overlay/integrated/runtime/SculkIntegratedServerRuntimeBootstrap",
+      "hookMethodName": "stopParallelRuntime",
+      "hookMethodDescriptor": "()V",
+      "description": "Cancel detached work and join Sculk workers before integrated-server shutdown mutates live state."
+    }
+  ]
+}

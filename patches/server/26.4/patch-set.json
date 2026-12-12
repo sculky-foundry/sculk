@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "minecraftVersion": "26.4",
+  "officialSourceVersion": "26.4",
+  "target": "server",
+  "side": "server",
+  "patchSetId": "server-26.4",
+  "expectedOfficialJarSha1": "61082a6d523bb729ae1e775a0c3c74bdee576c27",
+  "expectedOfficialJarSize": 64185881,
+  "inherits": "patches/templates/server-bootstrap.json",
+  "stepOverrides": [
+    {
+      "id": "logical-server-chunk-send-priority-selection",
+      "expectedClassSha256": "9b3a73c6e8783fde76e01f8a34c0a4b18e6ee687e40cb338e7fc4c26170afa2f"
+    },
+    {
+      "id": "logical-server-view-distance-64-ceiling",
+      "expectedOffset": 3
+    },
+    {
+      "id": "logical-server-player-ticket-radius-64",
+      "expectedOffset": 35
+    },
+    {
+      "id": "logical-server-chunk-level-generation-base-65",
+      "expectedOffset": 1
+    },
+    {
+      "id": "logical-server-chunk-level-status-base-65",
+      "expectedOffset": 0
+    },
+    {
+      "id": "logical-server-full-status-entity-threshold-63",
+      "expectedOffset": 1
+    },
+    {
+      "id": "logical-server-full-status-block-threshold-64",
+      "expectedOffset": 11
+    },
+    {
+      "id": "logical-server-full-status-border-threshold-65",
+      "expectedOffset": 21
+    },
+    {
+      "id": "logical-server-full-status-inaccessible-level-65",
+      "expectedOffset": 56
+    },
+    {
+      "id": "logical-server-full-status-block-level-64",
+      "expectedOffset": 61
+    },
+    {
+      "id": "logical-server-full-status-entity-level-63",
+      "expectedOffset": 66
+    },
+    {
+      "id": "logical-server-entity-ticking-level-63",
+      "expectedOffset": 1
+    },
+    {
+      "id": "logical-server-block-ticking-level-64",
+      "expectedOffset": 1
+    },
+    {
+      "id": "logical-server-chunk-level-max-base-65",
+      "expectedOffset": 24
+    },
+    {
+      "id": "logical-server-chunk-packet-section-encoding",
+      "expectedInvokeOffset": 70
+    },
+    {
+      "id": "server-player-chat-colon-format",
+      "expectedInvokeOffset": 12
+    }
+  ],
+  "component": "dedicated-logical-server"
+}

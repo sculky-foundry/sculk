@@ -1,0 +1,12 @@
+* text=auto
+
+githooks/* text eol=lf
+gradlew text eol=lf
+LICENSE text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.sh text eol=lf
+*.fsh text eol=lf
+
+*.bat text eol=crlf
+*.ps1 text eol=crlf

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "minecraftVersion": "26.2",
+  "target": "client",
+  "side": "client",
+  "patchSetId": "integrated-logical-server-26.2",
+  "expectedOfficialJarSha1": "2dc72797acbc1b63fc16a11c4ac393605f453754",
+  "expectedOfficialJarSize": 39193383,
+  "inherits": "patches/templates/integrated-logical-server-foundation.json",
+  "stepOverrides": [
+    {
+      "id": "logical-server-chunk-send-priority-selection",
+      "expectedClassSha256": "e0234c1c964e62bf6af1eaba79a190d518da9f44ee7cf60cec5f26f2cbfba750"
+    }
+  ],
+  "steps": [
+    {
+      "id": "hook-integrated-server-init",
+      "type": "bytecodeHook",
+      "targetClass": "net/minecraft/client/server/IntegratedServer.class",
+      "methodName": "initServer",
+      "methodDescriptor": "()Z",
+      "hookClass": "io/sculk/overlay/integrated/SculkIntegratedServerMarker",
+      "hookMethodName": "integratedServerLifecycleHook",
+      "hookMethodDescriptor": "()V",
+      "description": "Run the Sculk integrated-server marker when the client embedded server initialises."
+    }
+  ],
+  "component": "integrated-logical-server"
+}

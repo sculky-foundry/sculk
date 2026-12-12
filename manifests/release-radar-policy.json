@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "product": "Sculk",
+  "network": {
+    "timeoutMilliseconds": 15000,
+    "maximumResponseBytes": 8388608,
+    "maximumRedirects": 4,
+    "allowedOrigins": [
+      "https://api.adoptium.net",
+      "https://services.gradle.org",
+      "https://downloads.gradle.org",
+      "https://nodejs.org",
+      "https://raw.githubusercontent.com",
+      "https://repo1.maven.org",
+      "https://api.github.com",
+      "https://github.com",
+      "https://objects.githubusercontent.com",
+      "https://release-assets.githubusercontent.com",
+      "https://piston-meta.mojang.com",
+      "https://piston-data.mojang.com",
+      "https://launcher.mojang.com",
+      "https://libraries.minecraft.net"
+    ]
+  },
+  "toolchain": {
+    "jdk": {
+      "vendor": "Eclipse Temurin",
+      "adoptiumVendor": "eclipse",
+      "featureLine": 26,
+      "releaseType": "ga",
+      "sameFeaturePatchBuild": "apply-allowed",
+      "featureLineChange": "review-required",
+      "exactChangeReviewRequired": true
+    },
+    "gradle": {
+      "channel": "stable",
+      "allowedMajor": 9,
+      "sameMajor": "apply-allowed",
+      "majorChange": "review-required",
+      "allowPrerelease": false
+    },
+    "node": {
+      "productionLine": "latest-supported-lts",
+      "supportedLtsLines": [
+        22,
+        24
+      ],
+      "allowCurrentToSupersedeLts": false,
+      "eolRemediation": "apply-allowed",
+      "supportedFloorChange": "review-required",
+      "eolApproachingDays": 120,
+      "allowPrerelease": false
+    }
+  },
+  "dependencies": {
+    "source": "maven-central",
+    "allowPrerelease": false,
+    "patch": "apply-allowed",
+    "minor": "apply-allowed",
+    "major": "review-required",
+    "verificationMetadataRequired": true
+  },
+  "github": {
+    "actions": {
+      "requireFullCommitSha": true,
+      "sameMajor": "apply-allowed",
+      "majorChange": "review-required",
+      "allowPrerelease": false
+    },
+    "runnerImages": {
+      "mutableAliases": "report-only",
+      "automaticRewrite": false
+    }
+  },
+  "minecraft": {
+    "stable": {
+      "preserveSupportedVersions": true,
+      "automaticRemoval": false,
+      "newStable": "compatibility-review"
+    },
+    "preview": {
+      "channelStages": [
+        "SNAPSHOT",
+        "PRE_RELEASE",
+        "RELEASE_CANDIDATE"
+      ],
+      "sameLineStagePrecedence": {
+        "SNAPSHOT": 1,
+        "PRE_RELEASE": 2,
+        "RELEASE_CANDIDATE": 3
+      },
+      "developmentLineChange": "review-required",
+      "applyCompatibleClassifications": [
+        "EXACT_COMPATIBLE",
+        "METADATA_ONLY_DELTA"
+      ],
+      "mechanicalRebaseClassifications": [
+        "PATCH_CONTEXT_DELTA"
+      ]
+    }
+  },
+  "impact": {
+    "trackedMutationChangesCanonicalSourceIdentity": true,
+    "trackedMutationInvalidatesAutomatedEvidence": true,
+    "trackedMutationInvalidatesManualSmokeEvidence": true,
+    "historicalFreezeCommit": "0c7325c81384a51dfe6853a96dfa81e5be4dbb4a",
+    "historicalCanonicalSourceIdentity": "e261dc4dde9f01f7a4846fddc27a13f40d796e5edb34a0ed7b98794cb280256a"
+  },
+  "apply": {
+    "allowedFiles": [
+      ".github/workflows/*.yml",
+      "*/build.gradle.kts",
+      "build.gradle.kts",
+      "gradle/verification-metadata.xml",
+      "gradle/wrapper/gradle-wrapper.jar",
+      "gradle/wrapper/gradle-wrapper.properties",
+      "manifests/supported-versions.json",
+      "manifests/validation-status.json",
+      "patches/client/*/adapter.json",
+      "patches/client/*/patch-set.json",
+      "patches/client/*/runtime.properties",
+      "patches/components/integrated-logical-server/*/adapter.json",
+      "patches/components/integrated-logical-server/*/patch-set.json",
+      "patches/components/integrated-logical-server/*/runtime.properties",
+      "patches/server/*/adapter.json",
+      "patches/server/*/patch-set.json",
+      "patches/server/*/runtime.properties"
+    ]
+  }
+}

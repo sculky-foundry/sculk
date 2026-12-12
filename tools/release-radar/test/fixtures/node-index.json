@@ -1,0 +1,38 @@
+[
+  {
+    "version": "v26.7.0",
+    "date": "2026-08-05",
+    "lts": false,
+    "security": false
+  },
+  {
+    "version": "v24.19.0",
+    "date": "2026-08-03",
+    "lts": "Krypton",
+    "security": false
+  },
+  {
+    "version": "v24.18.1",
+    "date": "2026-07-28",
+    "lts": "Krypton",
+    "security": true
+  },
+  {
+    "version": "v22.22.0",
+    "date": "2026-07-15",
+    "lts": "Jod",
+    "security": false
+  },
+  {
+    "version": "v20.20.0",
+    "date": "2026-03-24",
+    "lts": "Iron",
+    "security": true
+  },
+  {
+    "version": "v18.20.8",
+    "date": "2025-03-27",
+    "lts": "Hydrogen",
+    "security": true
+  }
+]

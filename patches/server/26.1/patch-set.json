@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "minecraftVersion": "26.1",
+  "target": "server",
+  "side": "server",
+  "patchSetId": "server-26.1",
+  "expectedOfficialJarSha1": "3872a7f07a1a595e651aef8b058dfc2bb3772f46",
+  "expectedOfficialJarSize": 60417588,
+  "inherits": "patches/templates/server-bootstrap.json",
+  "stepOverrides": [
+    {
+      "id": "logical-server-chunk-send-priority-selection",
+      "expectedClassSha256": "df7b951ee37aad59b9bd61566ad02757d621c156349605bded1428382b955d27"
+    }
+  ],
+  "component": "dedicated-logical-server"
+}

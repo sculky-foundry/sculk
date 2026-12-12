@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "permanentBranches": ["develop", "main"],
+  "workBranchPattern": "^codex/[a-z][a-z0-9]*(?:-[a-z0-9]+){1,7}$",
+  "maximumWorkBranchLength": 70,
+  "commitTypes": ["feat", "fix", "perf", "refactor", "test", "docs", "build", "ci", "chore", "revert"],
+  "commitScopes": ["installer", "launcher", "server", "patcher", "runtime", "client", "assets", "build", "ci", "docs", "policy", "release"],
+  "maximumSubjectLength": 72,
+  "publicDotDirectories": [".github"],
+  "privateDirectoryNames": ["_", "build", "node_modules", "logs", "crash-reports", "saves"],
+  "privateRootDirectoryNames": ["assets", "world", "worlds"],
+  "privateFileNames": ["AGENTS.md", "CODEX-HANDOFF.md", ".env"],
+  "privateFileNamePatterns": ["^\\.env(?:\\..+)?$", "\\.(?:iml|ipr|iws|pem|key|pfx|p12|hprof|log|class|jfr|tmp|bak)$"],
+  "approvedJar": "gradle/wrapper/gradle-wrapper.jar"
+}

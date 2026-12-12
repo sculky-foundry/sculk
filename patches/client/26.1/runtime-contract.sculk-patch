@@ -1,0 +1,5 @@
+Sculk-owned client patch contract placeholder.
+
+This file is intentionally not bytecode, decompiled Minecraft source, remapped Minecraft source,
+or a patched Minecraft artefact. It exists so the patch manifest layer can validate ordered
+Sculk-owned patch steps before client patching is introduced.

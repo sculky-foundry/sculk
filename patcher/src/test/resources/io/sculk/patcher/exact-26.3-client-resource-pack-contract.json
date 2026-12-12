@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "minecraftVersion": "26.3",
+  "officialSourceVersion": "26.3",
+  "officialJarSha1": "e877b6a07acd633fb3bb475002175cec036e7b87",
+  "namespaceInspectionClass": "net/minecraft/client/resources/ClientPackSource.class",
+  "exposedClientResourceNamespaces": [
+    "minecraft",
+    "realms"
+  ],
+  "fragmentShaderLoader": {
+    "managerClass": "net/minecraft/client/renderer/ShaderManager.class",
+    "shaderTypeClass": "com/mojang/renderpearl/api/pipeline/ShaderType.class",
+    "assetRoot": "assets",
+    "directory": "shaders",
+    "extension": ".fsh"
+  }
+}

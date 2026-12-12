@@ -1,0 +1,18 @@
+package io.sculk.patcher.install;
+
+public enum InstallMode {
+    PREFLIGHT,
+    DRY_RUN,
+    PATCH_DRY_RUN,
+    BUILD_LOCAL_RUNTIME,
+    INSPECT_TARGETS,
+    LAUNCHER_PROFILE_DRY_RUN,
+    LAUNCHER_PROFILE_INSTALL,
+    SERVER_INSTALL,
+    ALL_INSTALL,
+    DISCOVER_RELEASES,
+    VERIFY,
+    REPAIR_PLAN,
+    REMOVE_DRY_RUN,
+    RELEASE_STATUS
+}

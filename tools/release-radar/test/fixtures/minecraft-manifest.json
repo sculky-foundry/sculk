@@ -1,0 +1,12 @@
+{
+  "latest": {"release":"26.2","snapshot":"26.4-snapshot-1"},
+  "versions": [
+    {"id":"26.4-snapshot-1","type":"snapshot","url":"https://piston-meta.mojang.com/v1/packages/other.json","sha1":"1111111111111111111111111111111111111111","time":"2026-08-22T00:00:00Z","releaseTime":"2026-08-22T00:00:00Z"},
+    {"id":"26.3-snapshot-30","type":"snapshot","url":"https://piston-meta.mojang.com/v1/packages/s30.json","sha1":"2222222222222222222222222222222222222222","time":"2026-08-21T00:00:00Z","releaseTime":"2026-08-21T00:00:00Z"},
+    {"id":"26.3-rc2","type":"snapshot","url":"https://piston-meta.mojang.com/v1/packages/rc2.json","sha1":"3333333333333333333333333333333333333333","time":"2026-08-20T00:00:00Z","releaseTime":"2026-08-20T00:00:00Z"},
+    {"id":"26.3-pre11","type":"snapshot","url":"https://piston-meta.mojang.com/v1/packages/pre11.json","sha1":"4444444444444444444444444444444444444444","time":"2026-08-19T00:00:00Z","releaseTime":"2026-08-19T00:00:00Z"},
+    {"id":"26.3-rc1","type":"snapshot","url":"https://piston-meta.mojang.com/v1/packages/rc1.json","sha1":"5555555555555555555555555555555555555555","time":"2026-08-18T00:00:00Z","releaseTime":"2026-08-18T00:00:00Z"},
+    {"id":"26.3-pre10","type":"snapshot","url":"https://piston-meta.mojang.com/v1/packages/pre10.json","sha1":"6666666666666666666666666666666666666666","time":"2026-08-17T00:00:00Z","releaseTime":"2026-08-17T00:00:00Z"},
+    {"id":"26.2","type":"release","url":"https://piston-meta.mojang.com/v1/packages/stable.json","sha1":"7777777777777777777777777777777777777777","time":"2026-08-01T00:00:00Z","releaseTime":"2026-08-01T00:00:00Z"}
+  ]
+}

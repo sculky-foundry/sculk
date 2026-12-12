@@ -1,0 +1,7 @@
+{
+  "sculk.options.inactivityFpsLimit": "Reduce FPS when",
+  "sculk.options.supersampling.tooltip": "Renders the world at a higher resolution to smooth jagged edges. Higher values can reduce frame rate.",
+  "sculk.options.brightness.tooltip": "Adjusts how bright the world appears. Maximum makes even unlit areas easier to see.",
+  "sculk.options.renderDistance.tooltip": "Controls how far you can see. Higher values use more memory and can reduce frame rate.",
+  "sculk.options.simulationDistance.tooltip": "Controls how far away mobs, blocks and fluids are updated. Higher values can slow down the game."
+}

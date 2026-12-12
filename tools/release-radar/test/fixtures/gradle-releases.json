@@ -1,0 +1,58 @@
+[
+  {
+    "version": "10.0-rc-1",
+    "released": false,
+    "snapshot": false,
+    "nightly": false,
+    "releaseNightly": false,
+    "activeRc": true,
+    "rcFor": "10.0",
+    "milestoneFor": "",
+    "broken": false
+  },
+  {
+    "version": "10.0",
+    "released": true,
+    "snapshot": false,
+    "nightly": false,
+    "releaseNightly": false,
+    "activeRc": false,
+    "rcFor": "",
+    "milestoneFor": "",
+    "broken": false,
+    "downloadUrl": "https://services.gradle.org/distributions/gradle-10.0-bin.zip",
+    "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "wrapperChecksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "buildTime": "20261001000000+0000"
+  },
+  {
+    "version": "9.7.1",
+    "released": true,
+    "snapshot": false,
+    "nightly": false,
+    "releaseNightly": false,
+    "activeRc": false,
+    "rcFor": "",
+    "milestoneFor": "",
+    "broken": false,
+    "downloadUrl": "https://services.gradle.org/distributions/gradle-9.7.1-bin.zip",
+    "checksum": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "wrapperChecksum": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "buildTime": "20260819000000+0000"
+  },
+  {
+    "version": "9.7.0",
+    "released": true,
+    "snapshot": false,
+    "nightly": false,
+    "releaseNightly": false,
+    "activeRc": false,
+    "rcFor": "",
+    "milestoneFor": "",
+    "broken": false,
+    "downloadUrl": "https://services.gradle.org/distributions/gradle-9.7.0-bin.zip",
+    "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "wrapperChecksum": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "buildTime": "20260801000000+0000"
+  }
+]

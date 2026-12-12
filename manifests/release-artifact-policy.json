@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "publicTargets": [
+    "client",
+    "server"
+  ],
+  "allowedReleaseArtifacts": [
+    "Sculk Java installer tooling",
+    "patch manifests and catalogues",
+    "checksums",
+    "documentation",
+    "schemas",
+    "examples without Mojang-owned content",
+    "deterministic source-audit archive",
+    "owned assets.sculk media package"
+  ],
+  "forbiddenReleaseArtifacts": [
+    "official Mojang jars",
+    "patched Minecraft jars",
+    "decompiled or remapped Minecraft source",
+    "generated overlay classes",
+    "workspace caches and build output",
+    "launcher-local state",
+    "worlds, logs, and crash reports"
+  ],
+  "officialInputPolicy": "ephemeral-lease",
+  "sourceArchivePolicy": "allowlist-only",
+  "githubReleaseContainsPatchedMinecraftJars": false
+}

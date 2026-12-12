@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "client": {
+      "components": {
+        "client-frontend": [
+          "runtime.bootstrap",
+          "patcher.verified",
+          "client.profile",
+          "client.identity",
+          "client.settings.maximum-brightness",
+          "client.settings.rounded-audio",
+          "client.ui.navigation-focus",
+          "client.ui.sculk-menu-theme",
+          "client.rendering.anisotropic-filtering-16x",
+          "client.distance.extended-64-controls",
+          "client.rendering.stable-mesh-task-scheduler",
+          "client.chunk-loading.detached-section-decode",
+          "client.startup.branding",
+          "client.rendering.world-supersampling",
+          "client.rendering.distant-rendering"
+        ],
+        "integrated-logical-server": [
+          "runtime.bootstrap",
+          "patcher.verified",
+          "client.integrated-logical-server.lifecycle",
+          "logical-server.parallel-runtime",
+          "logical-server.distance-64-foundation"
+        ]
+      }
+    },
+    "server": {
+      "components": {
+        "dedicated-logical-server": [
+          "runtime.bootstrap",
+          "patcher.verified",
+          "server.lifecycle",
+          "server.startup.memory",
+          "logical-server.parallel-runtime",
+          "logical-server.distance-64-foundation"
+        ]
+      }
+    }
+  },
+  "semantics": {
+    "runtime.bootstrap": "Initialises the owned Sculk runtime context from exact injected metadata.",
+    "patcher.verified": "Marks a runtime assembled by exact fail-closed Sculk patch verification.",
+    "client.profile": "Installs and identifies one guarded Sculk launcher profile.",
+    "client.identity": "Applies the public Sculk name, title, icon, and debug identity.",
+    "client.settings.maximum-brightness": "Adds the exact Brightness: Maximum setting and matching lightmap behaviour.",
+    "client.settings.rounded-audio": "Rounds user-facing audio slider values through the owned value set.",
+    "client.ui.navigation-focus": "A mouse interaction that opens another screen does not write keyboard focus back into the inactive parent screen after the callback returns. Mouse interactions that keep the same screen active, explicit keyboard/controller focus traversal, hover, and narration remain on their vanilla paths.",
+    "client.ui.sculk-menu-theme": "Installs the required, exact-version GUI ZIP from assets.sculk as a separate resource pack containing only vanilla Minecraft GUI paths. The pack is presented as Sculk in #20F8FF with the white description 'Looks like Sculk spreads across your interfaces!', and both install and reinstall move it above the existing pack stack while preserving every other pack's relative order. Menu labels, screen titles, and non-underlined option-group headings use MinecraftFive-Regular at 8 pixels with 16x font oversampling; input behaviour, narration, layout, and Mojang's default pack remain unchanged.",
+    "client.rendering.anisotropic-filtering-16x": "Raises the vanilla anisotropic filtering option ceiling to 16x.",
+    "client.distance.extended-64-controls": "Raises the selectable render- and simulation-distance ceilings from 32 to 64 while preserving Minecraft's default value of 12 and low-memory fallback of 16. The control does not claim that every heap or world can sustain the maximum.",
+    "client.rendering.stable-mesh-task-scheduler": "Preserves Minecraft's two-recompile quota, strict nearest-distance selection, encounter-order ties, cancellation, owner boundaries, section compilation, and GPU upload while replacing the synchronised full-list task scan with instance-owned primitive-array priority heaps. Distances are cached only while the immutable camera coordinates are unchanged, rebuilt on camera movement, and periodically compacted so cancelled tasks cannot accumulate indefinitely. The scheduler creates no workers and retains no chunk payload or mesh data beyond the tasks already owned by the vanilla dispatcher.",
+    "client.rendering.world-supersampling": "Renders the world into an owned higher-resolution colour/depth target and resolves it through the exact adapter only when that adapter declares the feature supported or experimental.",
+    "client.rendering.distant-rendering": "Applies the owned distant-render filtering path only when the exact adapter declares the feature supported or experimental and its runtime prerequisites pass.",
+    "client.chunk-loading.detached-section-decode": "Decodes immutable chunk-section packet payloads on a bounded session-owned worker pool, records exact cumulative buffer boundaries, then installs only completed, section-count-verified results on the render owner thread while advancing the owner buffer exactly as vanilla section reads did. Late, rejected, failed, or over-budget work immediately follows the unchanged vanilla owner-thread decode path without waiting. Session replacement and shutdown invalidate queued work, join all workers, and fail closed on incomplete termination.",
+    "client.startup.branding": "Preserves the vanilla loading-overlay lifecycle, geometry, progress, alpha, and fade timing while selecting an owned Sculk atlas resource, exact background/progress RGB constants, and the registered GUI alpha pipeline through SCULK_LOGO so bitmap RGB is not clipped by Mojang's additive logo blend. Stable sources use textures/gui/title/sculk.png, #081820, and #20F8FF; preview sources use textures/gui/title/sculk-preview.png and exact RGB-inverted artwork and colours. Mojang's original resource remains untouched.",
+    "client.integrated-logical-server.lifecycle": "Bootstraps the integrated logical server as an internal component of the client runtime.",
+    "server.lifecycle": "Bootstraps the dedicated logical server runtime and replaces the exact vanilla protocol brand with Sculk, displayed by connected clients as Sculk server. Multiplayer F3 labels omit decorative quotes and display the untouched vanilla protocol brand as Vanilla.",
+    "server.startup.memory": "Provides the owned server startup memory policy.",
+    "logical-server.parallel-runtime": "Runs bounded detached logical-server preparation on session-owned workers. PlayerChunkSender uses stable primitive owner-thread ranking of an owner-thread-filtered loaded-chunk snapshot; its live feedback quota is at most 64 chunks, where worker partitioning measured slower and is not dispatched. Chunk packet construction snapshots LevelChunkSection copies on the owner thread, serialises eligible ranges on immediately available bounded workers, and concatenates byte-identical results in vanilla order. The session compares time per byte across both paths. After at least six valid samples per mode, parallel encoding enters at up to 82% of serial time and remains preferred at up to 97%. Small packets, a busy worker queue, capacity pressure and low heap headroom use the exact serial section loop. Live chunk lookup, pending-set mutation, packet sending, and all world mutation remain on the server owner thread. Integrated in-memory connections obey Minecraft's feedback-controlled chunk batch quota instead of bypassing it. The same runtime and workload are active by default for integrated and dedicated logical servers. Whole-level ticking and live-state worker mutation are excluded.",
+    "logical-server.distance-64-foundation": "Raises the logical-server view clamp and player-ticket radius to 64, shifts the ChunkLevel entity-, block-, border-, generation-, and maximum-level bases together, and lets dependent priority-queue sizing continue to derive from ChunkLevel.MAX_LEVEL. Integrated and dedicated logical servers use the same exact contract; simulation work remains governed by the selected simulation distance rather than being silently promoted to 64."
+  },
+  "previewDeltas": {},
+  "compatibilitySteps": {
+    "26.1": {
+      "client.rendering.world-supersampling": {
+        "reason": "Legacy terrain groups and render types resolve their own main and fallback targets. Route those calls to the active world target while preserving specialised targets.",
+        "steps": {
+          "client-frontend:client-world-supersampling-clear-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-main-target-161": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-terrain-opaque-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-terrain-translucent-fallback": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-render-type-main-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-render-type-fallback": "bytecodeReplaceExactInvoke"
+        }
+      },
+      "client.identity": {
+        "reason": "These releases present the server brand in the TPS debug line and use a format string for its label.",
+        "steps": {
+          "client-frontend:brand-client-debug-server-name": "bytecodeReplaceExactInvoke",
+          "client-frontend:brand-client-debug-server-label": "replaceExactStringConstant"
+        }
+      },
+      "client.ui.sculk-menu-theme": {
+        "reason": "These releases use StringWidget option-group headings and do not contain the 26.3 World Options or Realms code screens. Legacy SystemToast also stores and renders single-line titles/messages separately.",
+        "steps": {
+          "client-frontend:client-positioned-item-tooltip-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:inject-client-menu-group-header-widget-class": "copyOwnedClass",
+          "client-frontend:client-options-group-header-font": "bytecodeReplaceExactInstantiation",
+          "client-frontend:client-system-toast-title-width-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-system-toast-message-width-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-system-toast-single-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-system-toast-multiline-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-system-toast-single-message-font": "bytecodeReplaceExactInvoke"
+        }
+      },
+      "client.rendering.distant-rendering": {
+        "reason": "26.1.x and 26.2 inline terrain sampling; 26.3 imports a separate include. Exact shader wiring must preserve the same owned filter.",
+        "steps": {
+          "client-frontend:inject-client-stable-terrain-texture-sampling": "copyOwnedFile",
+          "client-frontend:inject-client-terrain-sampling-include": "copyOwnedFile"
+        }
+      }
+    },
+    "26.1.1": {
+      "client.rendering.world-supersampling": {
+        "reason": "Legacy terrain groups and render types resolve their own main and fallback targets. Route those calls to the active world target while preserving specialised targets.",
+        "steps": {
+          "client-frontend:client-world-supersampling-clear-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-main-target-161": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-terrain-opaque-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-terrain-translucent-fallback": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-render-type-main-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-render-type-fallback": "bytecodeReplaceExactInvoke"
+        }
+      },
+      "client.identity": {
+        "reason": "These releases present the server brand in the TPS debug line and use a format string for its label.",
+        "steps": {
+          "client-frontend:brand-client-debug-server-name": "bytecodeReplaceExactInvoke",
+          "client-frontend:brand-client-debug-server-label": "replaceExactStringConstant"
+        }
+      },
+      "client.ui.sculk-menu-theme": {
+        "reason": "These releases use StringWidget option-group headings and do not contain the 26.3 World Options or Realms code screens. Legacy SystemToast also stores and renders single-line titles/messages separately.",
+        "steps": {
+          "client-frontend:client-positioned-item-tooltip-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:inject-client-menu-group-header-widget-class": "copyOwnedClass",
+          "client-frontend:client-options-group-header-font": "bytecodeReplaceExactInstantiation",
+          "client-frontend:client-system-toast-title-width-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-system-toast-message-width-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-system-toast-single-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-system-toast-multiline-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-system-toast-single-message-font": "bytecodeReplaceExactInvoke"
+        }
+      },
+      "client.rendering.distant-rendering": {
+        "reason": "26.1.x and 26.2 inline terrain sampling; 26.3 imports a separate include. Exact shader wiring must preserve the same owned filter.",
+        "steps": {
+          "client-frontend:inject-client-stable-terrain-texture-sampling": "copyOwnedFile",
+          "client-frontend:inject-client-terrain-sampling-include": "copyOwnedFile"
+        }
+      }
+    },
+    "26.1.2": {
+      "client.rendering.world-supersampling": {
+        "reason": "Legacy terrain groups and render types resolve their own main and fallback targets. Route those calls to the active world target while preserving specialised targets.",
+        "steps": {
+          "client-frontend:client-world-supersampling-clear-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-main-target-161": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-terrain-opaque-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-terrain-translucent-fallback": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-render-type-main-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-render-type-fallback": "bytecodeReplaceExactInvoke"
+        }
+      },
+      "client.identity": {
+        "reason": "These releases present the server brand in the TPS debug line and use a format string for its label.",
+        "steps": {
+          "client-frontend:brand-client-debug-server-name": "bytecodeReplaceExactInvoke",
+          "client-frontend:brand-client-debug-server-label": "replaceExactStringConstant"
+        }
+      },
+      "client.ui.sculk-menu-theme": {
+        "reason": "These releases use StringWidget option-group headings and do not contain the 26.3 World Options or Realms code screens. Legacy SystemToast also stores and renders single-line titles/messages separately.",
+        "steps": {
+          "client-frontend:client-positioned-item-tooltip-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:inject-client-menu-group-header-widget-class": "copyOwnedClass",
+          "client-frontend:client-options-group-header-font": "bytecodeReplaceExactInstantiation",
+          "client-frontend:client-system-toast-title-width-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-system-toast-message-width-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-system-toast-single-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-system-toast-multiline-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-system-toast-single-message-font": "bytecodeReplaceExactInvoke"
+        }
+      },
+      "client.rendering.distant-rendering": {
+        "reason": "26.1.x and 26.2 inline terrain sampling; 26.3 imports a separate include. Exact shader wiring must preserve the same owned filter.",
+        "steps": {
+          "client-frontend:inject-client-stable-terrain-texture-sampling": "copyOwnedFile",
+          "client-frontend:inject-client-terrain-sampling-include": "copyOwnedFile"
+        }
+      }
+    },
+    "26.2": {
+      "client.rendering.world-supersampling": {
+        "reason": "Legacy terrain groups and render types resolve their own main and fallback targets. Route those calls to the active world target while preserving specialised targets.",
+        "steps": {
+          "client-frontend:client-world-supersampling-clear-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-main-target-161": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-terrain-opaque-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-terrain-translucent-fallback": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-render-type-main-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-render-type-fallback": "bytecodeReplaceExactInvoke"
+        }
+      },
+      "client.identity": {
+        "reason": "These releases present the server brand in the TPS debug line and use a format string for its label.",
+        "steps": {
+          "client-frontend:brand-client-debug-server-name": "bytecodeReplaceExactInvoke",
+          "client-frontend:brand-client-debug-server-label": "replaceExactStringConstant"
+        }
+      },
+      "client.ui.sculk-menu-theme": {
+        "reason": "These releases use StringWidget option-group headings and do not contain the 26.3 World Options or Realms code screens.",
+        "steps": {
+          "client-frontend:client-positioned-item-tooltip-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:inject-client-menu-group-header-widget-class": "copyOwnedClass",
+          "client-frontend:client-options-group-header-font": "bytecodeReplaceExactInstantiation"
+        }
+      },
+      "client.rendering.distant-rendering": {
+        "reason": "26.1.x and 26.2 inline terrain sampling; 26.3 imports a separate include. Exact shader wiring must preserve the same owned filter.",
+        "steps": {
+          "client-frontend:inject-client-stable-terrain-texture-sampling": "copyOwnedFile",
+          "client-frontend:inject-client-terrain-sampling-include": "copyOwnedFile"
+        }
+      }
+    },
+    "26.3": {
+      "client.rendering.world-supersampling": {
+        "reason": "The world frame graph passes the imported main target directly to the terrain passes.",
+        "steps": {
+          "client-frontend:client-world-supersampling-clear-target": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-supersampling-main-target-161": "bytecodeReplaceExactInvoke"
+        }
+      },
+      "client.identity": {
+        "reason": "These releases present the server brand in the TPS debug line and use a format string for its label.",
+        "steps": {
+          "client-frontend:brand-client-debug-server-name": "bytecodeReplaceExactInvoke",
+          "client-frontend:brand-client-debug-server-label": "replaceExactStringConstant"
+        }
+      },
+      "client.ui.sculk-menu-theme": {
+        "reason": "26.3 adds World Options and Realms code screens and replaces the option-group StringWidget with FocusableTextWidget. Exact hooks apply the same typography feature to those vanilla surfaces.",
+        "steps": {
+          "client-frontend:client-positioned-item-tooltip-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-options-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-options-general-header-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-options-multiplayer-header-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-realms-join-code-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-realms-edit-invite-code-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-options-group-header-focusable-font": "bytecodeReplaceExactInvoke"
+        }
+      },
+      "client.rendering.distant-rendering": {
+        "reason": "26.1.x and 26.2 inline terrain sampling; 26.3 imports a separate include. Exact shader wiring must preserve the same owned filter.",
+        "steps": {
+          "client-frontend:inject-client-stable-terrain-texture-sampling": "copyOwnedFile"
+        }
+      }
+    },
+    "26.4": {
+      "client.rendering.world-supersampling": {
+        "reason": "The world frame graph passes the imported main target directly to the terrain passes.",
+        "steps": {
+          "client-frontend:client-world-supersampling-main-target-161": "bytecodeReplaceExactInvoke"
+        }
+      },
+      "client.identity": {
+        "reason": "26.4 presents the server brand through a debug fact and keeps the Sculk protocol brand mapping.",
+        "steps": {
+          "client-frontend:brand-client-debug-server-name": "bytecodeReplaceExactInvoke"
+        }
+      },
+      "client.ui.sculk-menu-theme": {
+        "reason": "26.4 retains World Options and Realms surfaces, moves debug text into groups and facts, and renders menu and friends tabs through separate widget classes. Every exact call preserves the same typography feature.",
+        "steps": {
+          "client-frontend:client-debug-line-background-width": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-options-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-options-general-header-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-world-options-multiplayer-header-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-realms-join-code-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-realms-edit-invite-code-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-options-group-header-focusable-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-debug-fact-width-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-debug-fact-key-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-debug-fact-value-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-debug-key-width-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-debug-group-title-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-menu-tab-underline-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-friends-tab-label-font": "bytecodeReplaceExactInvoke",
+          "client-frontend:client-friends-tab-underline-font": "bytecodeReplaceExactInvoke"
+        }
+      },
+      "client.rendering.distant-rendering": {
+        "reason": "26.1.x and 26.2 inline terrain sampling; 26.3 imports a separate include. Exact shader wiring must preserve the same owned filter.",
+        "steps": {
+          "client-frontend:inject-client-stable-terrain-texture-sampling": "copyOwnedFile"
+        }
+      }
+    }
+  }
+}

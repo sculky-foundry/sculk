@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "expectedResolvedPatchContractSha256": "8977810dc5d5177625837c6bc8605f4b71cbf29556bcb5b204be29cfeca99cb2",
+  "overlaySourceRoots": [
+    "overlays/shared-client-core/src/main/java",
+    "overlays/shared-client/src/main/java",
+    "overlays/adapters/client/active-text/with-parameters/src/main/java",
+    "overlays/adapters/client/advancement/display-info-record/src/main/java",
+    "overlays/client/26.3/src/main/java",
+    "overlays/adapters/client/chunk/packet-data/src/main/java",
+    "overlays/adapters/client/window-icon/pack-metadata-resources/src/main/java",
+    "overlays/adapters/client/mesh/section-task-dynamic-queue/src/main/java"
+  ],
+  "render": {
+    "rendererApi": "renderpearl",
+    "backendIdentity": "unknown",
+    "shaderDialects": [
+      "glsl-150",
+      "glsl-330"
+    ],
+    "features": {
+      "world-supersampling": "experimental",
+      "distant-rendering": "experimental",
+      "terrain-texture-sampling": "experimental",
+      "extended-distance-section-fade": "unsupported"
+    }
+  },
+  "overlayAbi": {
+    "screenAccess": "gui-screen-method",
+    "chunkPacketAccessor": "chunk-data",
+    "windowIconResources": "pack-metadata-resources",
+    "meshQueue": "section-task-dynamic-queue"
+  }
+}

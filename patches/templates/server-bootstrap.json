@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "steps": [
+    {
+      "id": "strip-mojang-signatures",
+      "type": "stripSignatures",
+      "description": "Remove Mojang jar signature metadata from the generated server runtime."
+    },
+    {
+      "id": "inject-server-runtime-contract",
+      "type": "copyOwnedFile",
+      "source": "runtime-contract.sculk-patch",
+      "target": "META-INF/sculk/server-runtime-contract.sculk-patch",
+      "description": "Inject the Sculk-owned server runtime contract."
+    },
+    {
+      "id": "inject-server-marker-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/server/SculkServerMarker.class",
+      "target": "io/sculk/overlay/server/SculkServerMarker.class",
+      "description": "Inject the Sculk-owned server marker."
+    },
+    {
+      "id": "inject-server-startup-bootstrap-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/server/SculkServerStartupBootstrap.class",
+      "target": "io/sculk/overlay/server/SculkServerStartupBootstrap.class",
+      "description": "Inject the Sculk server startup bootstrap."
+    },
+    {
+      "id": "inject-server-startup-bootstrap-memory-settings-class",
+      "type": "copyOwnedClass",
+      "source": "io/sculk/overlay/server/SculkServerStartupBootstrap$MemorySettings.class",
+      "target": "io/sculk/overlay/server/SculkServerStartupBootstrap$MemorySettings.class",
+      "description": "Inject immutable server memory settings."
+    },
+    {
+      "id": "hook-bundler-main-entry",
+      "type": "bytecodeHook",
+      "targetClass": "net/minecraft/bundler/Main.class",
+      "methodName": "main",
+      "methodDescriptor": "([Ljava/lang/String;)V",
+      "hookClass": "io/sculk/overlay/server/SculkServerMarker",
+      "hookMethodName": "startupHook",
+      "hookMethodDescriptor": "()V",
+      "description": "Run the Sculk server startup hook at the bundler entry point."
+    },
+    {
+      "id": "strip-mojang-server-runtime-signatures",
+      "type": "stripSignatures",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "description": "Remove signature metadata from the nested official server runtime."
+    },
+    {
+      "id": "inject-server-runtime-metadata",
+      "type": "copyOwnedFile",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "runtime.properties",
+      "target": "META-INF/sculk/runtime.properties",
+      "description": "Inject Sculk-owned server runtime metadata."
+    },
+    {
+      "id": "inject-server-runtime-marker-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/server/SculkServerMarker.class",
+      "target": "io/sculk/overlay/server/SculkServerMarker.class",
+      "description": "Inject the server marker into the nested runtime."
+    },
+    {
+      "id": "inject-server-runtime-startup-bootstrap-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/server/SculkServerStartupBootstrap.class",
+      "target": "io/sculk/overlay/server/SculkServerStartupBootstrap.class",
+      "description": "Inject the startup bootstrap into the nested runtime."
+    },
+    {
+      "id": "inject-server-runtime-startup-bootstrap-memory-settings-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/server/SculkServerStartupBootstrap$MemorySettings.class",
+      "target": "io/sculk/overlay/server/SculkServerStartupBootstrap$MemorySettings.class",
+      "description": "Inject server memory settings into the nested runtime."
+    },
+    {
+      "id": "inject-server-runtime-bootstrap-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/runtime/SculkRuntimeBootstrap.class",
+      "target": "io/sculk/overlay/runtime/SculkRuntimeBootstrap.class",
+      "description": "Inject the server runtime bootstrap."
+    },
+    {
+      "id": "inject-server-runtime-context-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/runtime/SculkRuntimeContext.class",
+      "target": "io/sculk/overlay/runtime/SculkRuntimeContext.class",
+      "description": "Inject the server runtime context."
+    },
+    {
+      "id": "inject-server-chat-formatting-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/chat/SculkChatFormatting.class",
+      "target": "io/sculk/overlay/chat/SculkChatFormatting.class",
+      "description": "Inject the shared exact player-chat separator adapter into the dedicated server runtime."
+    },
+    {
+      "id": "inject-logical-server-parallel-runtime-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime.class",
+      "description": "Inject the shared bounded logical-server parallel runtime."
+    },
+    {
+      "id": "inject-logical-server-parallel-runtime-admission-managed-task-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime$AdmissionManagedTask.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime$AdmissionManagedTask.class",
+      "description": "Inject the admission cleanup contract owned by the shared logical-server runtime."
+    },
+    {
+      "id": "inject-logical-server-parallel-runtime-admission-future-task-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime$AdmissionFutureTask.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime$AdmissionFutureTask.class",
+      "description": "Inject the admission-aware future task owned by the shared logical-server runtime."
+    },
+    {
+      "id": "inject-logical-server-adaptive-parallel-policy-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy.class",
+      "description": "Inject the hysteretic adaptive parallelism policy."
+    },
+    {
+      "id": "inject-logical-server-adaptive-parallel-mode-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy$PreferredMode.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy$PreferredMode.class",
+      "description": "Inject the adaptive parallelism mode state."
+    },
+    {
+      "id": "inject-logical-server-adaptive-parallel-metrics-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy$MetricsSnapshot.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy$MetricsSnapshot.class",
+      "description": "Inject immutable adaptive parallelism metrics snapshots."
+    },
+    {
+      "id": "inject-logical-server-chunk-priority-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerChunkPriority.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerChunkPriority.class",
+      "description": "Inject primitive stable owner-thread chunk-send priority selection shared by both logical-server components."
+    },
+    {
+      "id": "inject-logical-server-player-chunk-send-pipeline-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkPlayerChunkSendPipeline.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkPlayerChunkSendPipeline.class",
+      "description": "Inject the owner-thread PlayerChunkSender adapter used by the shared logical-server runtime."
+    },
+    {
+      "id": "inject-logical-server-chunk-packet-encoding-pipeline-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkChunkPacketEncodingPipeline.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkChunkPacketEncodingPipeline.class",
+      "description": "Inject bounded adaptive packet-section serialisation shared by both logical-server components."
+    },
+    {
+      "id": "inject-logical-server-diagnostics-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerDiagnostics.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerDiagnostics.class",
+      "description": "Inject structured, rate-limited logical-server runtime diagnostics."
+    },
+    {
+      "id": "inject-logical-server-parallel-runtime-manager-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntimeManager.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntimeManager.class",
+      "description": "Inject the shared logical-server session manager."
+    },
+    {
+      "id": "inject-logical-server-runtime-state-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerRuntimeState.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerRuntimeState.class",
+      "description": "Inject the logical-server runtime lifecycle state."
+    },
+    {
+      "id": "inject-logical-server-work-disposition-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerWorkDisposition.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerWorkDisposition.class",
+      "description": "Inject explicit logical-server work admission results."
+    },
+    {
+      "id": "logical-server-view-distance-64-ceiling",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/ChunkMap.class",
+      "methodName": "setServerViewDistance",
+      "methodDescriptor": "(I)V",
+      "expectedOpcode": "bipush",
+      "expectedValue": 32,
+      "replacementValue": 64,
+      "expectedOffset": 2,
+      "description": "Raise the logical-server view-distance clamp to match the client control ceiling."
+    },
+    {
+      "id": "logical-server-player-ticket-radius-64",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/DistanceManager.class",
+      "methodName": "<init>",
+      "methodDescriptor": "(Lnet/minecraft/world/level/TicketStorage;Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;)V",
+      "expectedOpcode": "bipush",
+      "expectedValue": 32,
+      "replacementValue": 64,
+      "expectedOffset": 35,
+      "description": "Widen the player-ticket graph so view distances above 32 retain truthful ticket levels."
+    },
+    {
+      "id": "logical-server-chunk-level-generation-base-65",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "generationStatus",
+      "methodDescriptor": "(I)Lnet/minecraft/world/level/chunk/status/ChunkStatus;",
+      "expectedOpcode": "bipush",
+      "expectedValue": 33,
+      "replacementValue": 65,
+      "expectedOffset": 1,
+      "description": "Shift the generation-status base with the widened player-ticket radius."
+    },
+    {
+      "id": "logical-server-chunk-level-status-base-65",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "byStatus",
+      "methodDescriptor": "(Lnet/minecraft/world/level/chunk/status/ChunkStatus;)I",
+      "expectedOpcode": "bipush",
+      "expectedValue": 33,
+      "replacementValue": 65,
+      "expectedOffset": 0,
+      "description": "Shift chunk-status level conversion with the widened player-ticket radius."
+    },
+    {
+      "id": "logical-server-full-status-entity-threshold-63",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "fullStatus",
+      "methodDescriptor": "(I)Lnet/minecraft/server/level/FullChunkStatus;",
+      "expectedOpcode": "bipush",
+      "expectedValue": 31,
+      "replacementValue": 63,
+      "expectedOffset": 1,
+      "description": "Preserve the entity-ticking threshold relative to the shifted chunk-level base."
+    },
+    {
+      "id": "logical-server-full-status-block-threshold-64",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "fullStatus",
+      "methodDescriptor": "(I)Lnet/minecraft/server/level/FullChunkStatus;",
+      "expectedOpcode": "bipush",
+      "expectedValue": 32,
+      "replacementValue": 64,
+      "expectedOffset": 11,
+      "description": "Preserve the block-ticking threshold relative to the shifted chunk-level base."
+    },
+    {
+      "id": "logical-server-full-status-border-threshold-65",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "fullStatus",
+      "methodDescriptor": "(I)Lnet/minecraft/server/level/FullChunkStatus;",
+      "expectedOpcode": "bipush",
+      "expectedValue": 33,
+      "replacementValue": 65,
+      "expectedOffset": 21,
+      "description": "Preserve the full-chunk border threshold relative to the shifted chunk-level base."
+    },
+    {
+      "id": "logical-server-full-status-inaccessible-level-65",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "byStatus",
+      "methodDescriptor": "(Lnet/minecraft/server/level/FullChunkStatus;)I",
+      "expectedOpcode": "bipush",
+      "expectedValue": 33,
+      "replacementValue": 65,
+      "expectedOffset": 56,
+      "description": "Preserve full-status-to-level conversion for inaccessible chunks."
+    },
+    {
+      "id": "logical-server-full-status-block-level-64",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "byStatus",
+      "methodDescriptor": "(Lnet/minecraft/server/level/FullChunkStatus;)I",
+      "expectedOpcode": "bipush",
+      "expectedValue": 32,
+      "replacementValue": 64,
+      "expectedOffset": 61,
+      "description": "Preserve full-status-to-level conversion for block-ticking chunks."
+    },
+    {
+      "id": "logical-server-full-status-entity-level-63",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "byStatus",
+      "methodDescriptor": "(Lnet/minecraft/server/level/FullChunkStatus;)I",
+      "expectedOpcode": "bipush",
+      "expectedValue": 31,
+      "replacementValue": 63,
+      "expectedOffset": 66,
+      "description": "Preserve full-status-to-level conversion for entity-ticking chunks."
+    },
+    {
+      "id": "logical-server-entity-ticking-level-63",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "isEntityTicking",
+      "methodDescriptor": "(I)Z",
+      "expectedOpcode": "bipush",
+      "expectedValue": 31,
+      "replacementValue": 63,
+      "expectedOffset": 1,
+      "description": "Keep entity-ticking classification aligned with the widened level graph."
+    },
+    {
+      "id": "logical-server-block-ticking-level-64",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "isBlockTicking",
+      "methodDescriptor": "(I)Z",
+      "expectedOpcode": "bipush",
+      "expectedValue": 32,
+      "replacementValue": 64,
+      "expectedOffset": 1,
+      "description": "Keep block-ticking classification aligned with the widened level graph."
+    },
+    {
+      "id": "logical-server-chunk-level-max-base-65",
+      "type": "bytecodeReplaceExactIntConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/level/ChunkLevel.class",
+      "methodName": "<clinit>",
+      "methodDescriptor": "()V",
+      "expectedOpcode": "bipush",
+      "expectedValue": 33,
+      "replacementValue": 65,
+      "expectedOffset": 24,
+      "description": "Expand MAX_LEVEL so dependent queue dimensions follow the widened level graph."
+    },
+    {
+      "id": "logical-server-chunk-send-priority-selection",
+      "type": "bytecodeReplaceExactPlayerChunkSelection",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/network/PlayerChunkSender.class",
+      "methodName": "collectChunksToSend",
+      "methodDescriptor": "(Lnet/minecraft/server/level/ChunkMap;Lnet/minecraft/world/level/ChunkPos;)Ljava/util/List;",
+      "expectedClassSha256": "e0234c1c964e62bf6af1eaba79a190d518da9f44ee7cf60cec5f26f2cbfba750",
+      "pendingChunksFieldName": "pendingChunks",
+      "pendingChunksFieldDescriptor": "Lit/unimi/dsi/fastutil/longs/LongSet;",
+      "memoryConnectionFieldName": "memoryConnection",
+      "memoryConnectionFieldDescriptor": "Z",
+      "batchQuotaFieldName": "batchQuota",
+      "batchQuotaFieldDescriptor": "F",
+      "replacementStaticOwner": "io/sculk/overlay/logicalserver/runtime/SculkPlayerChunkSendPipeline",
+      "replacementStaticName": "collectChunksToSend",
+      "replacementStaticDescriptor": "(Lit/unimi/dsi/fastutil/longs/LongSet;ZFLnet/minecraft/server/level/ChunkMap;Lnet/minecraft/world/level/ChunkPos;)Ljava/util/List;",
+      "description": "Replace boxed chunk-send ranking with exact primitive owner-thread selection while retaining chunk lookup, removal, and sending on that owner thread."
+    },
+    {
+      "id": "logical-server-chunk-packet-section-encoding",
+      "type": "bytecodeReplaceExactInvoke",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.class",
+      "methodName": "<init>",
+      "methodDescriptor": "(Lnet/minecraft/world/level/chunk/LevelChunk;)V",
+      "expectedInvokeOpcode": "invokestatic",
+      "expectedInvokeOwner": "net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData",
+      "expectedInvokeName": "extractChunkData",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/network/FriendlyByteBuf;Lnet/minecraft/world/level/chunk/LevelChunk;)V",
+      "expectedInvokeOffset": 70,
+      "replacementStaticOwner": "io/sculk/overlay/logicalserver/runtime/SculkChunkPacketEncodingPipeline",
+      "replacementStaticName": "extractChunkData",
+      "replacementStaticDescriptor": "(Lnet/minecraft/network/FriendlyByteBuf;Lnet/minecraft/world/level/chunk/LevelChunk;)V",
+      "description": "Snapshot packet sections on the owner thread, serialise eligible detached copies on bounded workers, and concatenate byte-identical ranges in vanilla order."
+    },
+    {
+      "id": "server-eula-help-filename",
+      "type": "replaceExactStringConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/Main.class",
+      "methodName": "main",
+      "methodDescriptor": "([Ljava/lang/String;)V",
+      "expectedValue": "Initializes 'server.properties' and 'eula.txt', then quits",
+      "replacementValue": "Initializes 'server.properties' and 'EULA.md', then quits",
+      "description": "Expose only the canonical Sculk EULA.md filename in server help."
+    },
+    {
+      "id": "server-player-chat-colon-format",
+      "type": "bytecodeReplaceExactInvoke",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/network/chat/ChatTypeDecoration.class",
+      "methodName": "decorate",
+      "methodDescriptor": "(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/ChatType$Bound;)Lnet/minecraft/network/chat/Component;",
+      "expectedInvokeOpcode": "invokestatic",
+      "expectedInvokeOwner": "net/minecraft/network/chat/Component",
+      "expectedInvokeName": "translatable",
+      "expectedInvokeDescriptor": "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;",
+      "expectedInvokeOffset": 12,
+      "replacementStaticOwner": "io/sculk/overlay/chat/SculkChatFormatting",
+      "replacementStaticName": "decorate",
+      "replacementStaticDescriptor": "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;",
+      "description": "Format ordinary player chat as Player: message while preserving all other chat decorations."
+    },
+    {
+      "id": "server-eula-path",
+      "type": "replaceExactStringConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/Main.class",
+      "methodName": "main",
+      "methodDescriptor": "([Ljava/lang/String;)V",
+      "expectedValue": "eula.txt",
+      "replacementValue": "EULA.md",
+      "description": "Make vanilla read and create only the canonical uppercase Sculk EULA.md file."
+    },
+    {
+      "id": "server-eula-failure-filename",
+      "type": "replaceExactStringConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/Main.class",
+      "methodName": "main",
+      "methodDescriptor": "([Ljava/lang/String;)V",
+      "expectedValue": "You need to agree to the EULA in order to run the server. Go to eula.txt for more info.",
+      "replacementValue": "You need to agree to the EULA in order to run the server. Go to EULA.md for more info.",
+      "description": "Point the vanilla refusal diagnostic at EULA.md."
+    },
+    {
+      "id": "server-eula-read-key",
+      "type": "replaceExactStringConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/Eula.class",
+      "methodName": "readFile",
+      "methodDescriptor": "()Z",
+      "expectedValue": "eula",
+      "replacementValue": "EULA",
+      "description": "Read only the uppercase EULA property from EULA.md."
+    },
+    {
+      "id": "server-eula-read-default",
+      "type": "replaceExactStringConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/Eula.class",
+      "methodName": "readFile",
+      "methodDescriptor": "()Z",
+      "expectedValue": "false",
+      "replacementValue": "FALSE",
+      "description": "Keep the default EULA value uppercase."
+    },
+    {
+      "id": "server-eula-write-key",
+      "type": "replaceExactStringConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/Eula.class",
+      "methodName": "saveDefaults",
+      "methodDescriptor": "()V",
+      "expectedValue": "eula",
+      "replacementValue": "EULA",
+      "description": "Write only the uppercase EULA property to EULA.md."
+    },
+    {
+      "id": "server-eula-write-default",
+      "type": "replaceExactStringConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/Eula.class",
+      "methodName": "saveDefaults",
+      "methodDescriptor": "()V",
+      "expectedValue": "false",
+      "replacementValue": "FALSE",
+      "description": "Never create lowercase EULA content."
+    },
+    {
+      "id": "brand-server-protocol",
+      "type": "replaceExactStringConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/MinecraftServer.class",
+      "methodName": "getServerModName",
+      "methodDescriptor": "()Ljava/lang/String;",
+      "expectedValue": "vanilla",
+      "replacementValue": "Sculk",
+      "description": "Publish the Sculk protocol brand displayed by connected clients as Sculk server."
+    },
+    {
+      "id": "brand-server-startup-version",
+      "type": "replaceExactStringConstant",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/dedicated/DedicatedServer.class",
+      "methodName": "initServer",
+      "methodDescriptor": "()Z",
+      "expectedValue": "Starting minecraft server version {}",
+      "replacementValue": "Sculk {{minecraftDisplayVersion}}",
+      "description": "Publish the Sculk product version instead of the vanilla Minecraft server startup label."
+    },
+    {
+      "id": "hook-server-main-entry",
+      "type": "bytecodeHook",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/Main.class",
+      "methodName": "main",
+      "methodDescriptor": "([Ljava/lang/String;)V",
+      "hookClass": "io/sculk/overlay/server/SculkServerMarker",
+      "hookMethodName": "serverMainHook",
+      "hookMethodDescriptor": "()V",
+      "description": "Run the Sculk server runtime bootstrap at the server main entry point."
+    },
+    {
+      "id": "hook-server-parallel-runtime-start",
+      "type": "bytecodeHook",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/dedicated/DedicatedServer.class",
+      "methodName": "initServer",
+      "methodDescriptor": "()Z",
+      "hookClass": "io/sculk/overlay/runtime/SculkRuntimeBootstrap",
+      "hookMethodName": "startParallelRuntime",
+      "hookMethodDescriptor": "()V",
+      "description": "Start the active bounded parallel runtime on the dedicated server owner thread."
+    },
+    {
+      "id": "hook-server-tick-commit-drain",
+      "type": "bytecodeHook",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/MinecraftServer.class",
+      "methodName": "tickServer",
+      "methodDescriptor": "(Ljava/util/function/BooleanSupplier;)V",
+      "hookClass": "io/sculk/overlay/runtime/SculkRuntimeBootstrap",
+      "hookMethodName": "drainParallelRuntime",
+      "hookMethodDescriptor": "()V",
+      "description": "Commit prepared logical-server work in stable order on the dedicated server owner thread."
+    },
+    {
+      "id": "hook-server-parallel-runtime-stop",
+      "type": "bytecodeHook",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/MinecraftServer.class",
+      "methodName": "stopServer",
+      "methodDescriptor": "()V",
+      "hookClass": "io/sculk/overlay/runtime/SculkRuntimeBootstrap",
+      "hookMethodName": "stopParallelRuntime",
+      "hookMethodDescriptor": "()V",
+      "description": "Cancel detached work and join Sculk workers before dedicated logical-server shutdown mutates live state."
+    }
+  ]
+}

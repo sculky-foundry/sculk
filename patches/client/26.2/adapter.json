@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "expectedResolvedPatchContractSha256": "90c5cf936b69c5eb6eabd12163b222f6f8a4cc8c0797fa7cb7e70e40d0cd4bef",
+  "overlaySourceRoots": [
+    "overlays/shared-client-core/src/main/java",
+    "overlays/shared-client/src/main/java",
+    "overlays/adapters/client/active-text/with-parameters/src/main/java",
+    "overlays/adapters/client/advancement/display-info-getters/src/main/java",
+    "overlays/client/26.2/src/main/java",
+    "overlays/adapters/client/chunk/legacy-buffer/src/main/java",
+    "overlays/adapters/client/window-icon/pack-resources/src/main/java",
+    "overlays/adapters/client/mesh/section-task-dynamic-queue/src/main/java",
+    "overlays/adapters/client/render/blaze3d-26.2/src/main/java"
+  ],
+  "render": {
+    "rendererApi": "blaze3d-pipeline",
+    "backendIdentity": "unknown",
+    "shaderDialects": [
+      "glsl-150",
+      "glsl-330"
+    ],
+    "features": {
+      "world-supersampling": "experimental",
+      "distant-rendering": "experimental",
+      "terrain-texture-sampling": "experimental",
+      "extended-distance-section-fade": "unsupported"
+    }
+  },
+  "overlayAbi": {
+    "screenAccess": "gui-screen-method",
+    "chunkPacketAccessor": "get-chunk-data",
+    "windowIconResources": "pack-resources",
+    "meshQueue": "section-task-dynamic-queue"
+  }
+}

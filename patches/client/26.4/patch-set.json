@@ -1,0 +1,1282 @@
+{
+  "schemaVersion": 1,
+  "minecraftVersion": "26.4",
+  "officialSourceVersion": "26.4",
+  "target": "client",
+  "component": "client-frontend",
+  "side": "client",
+  "patchSetId": "client-26.4",
+  "expectedOfficialJarSha1": "4c2bf9e253762186ec9d85a4583ace96caa2a82e",
+  "expectedOfficialJarSize": 42626456,
+  "inherits": "patches/templates/client-bootstrap.json",
+  "stepOverrides": [
+    {
+      "id": "inject-client-default-resource-pack",
+      "asset": "client/26.4/Sculk.zip"
+    },
+    {
+      "id": "client-brightness-tooltip",
+      "expectedInvokeOffset": 4756
+    },
+    {
+      "id": "client-render-distance-tooltip",
+      "expectedInvokeOffset": 5186
+    },
+    {
+      "id": "client-simulation-distance-tooltip",
+      "expectedInvokeOffset": 5239
+    },
+    {
+      "id": "inject-client-stable-terrain-texture-sampling",
+      "expectedTargetSha256": "ffd52a2ed71dc43f83295c71ba7648e20b5b81d3ae43b8d64b027b1881c55c7b"
+    },
+    {
+      "id": "inject-client-window-icon-class",
+      "source": "io/sculk/overlay/client/branding/SculkClientWindowIconPreview.class",
+      "target": "io/sculk/overlay/client/branding/SculkClientWindowIconPreview.class",
+      "description": "Inject the exact 26.4 window-icon adapter for the PackMetadataResources API."
+    },
+    {
+      "id": "inject-client-window-icon-pack-class",
+      "source": "io/sculk/overlay/client/branding/SculkClientWindowIconPreview$IconMetadataResources.class",
+      "target": "io/sculk/overlay/client/branding/SculkClientWindowIconPreview$IconMetadataResources.class",
+      "description": "Inject the exact metadata-only icon resource adapter."
+    },
+    {
+      "id": "client-window-icon-apply",
+      "expectedInvokeOffset": 1323,
+      "expectedInvokeDescriptor": "(Lnet/minecraft/server/packs/PackMetadataResources;Lcom/mojang/blaze3d/platform/IconSet;)V",
+      "replacementStaticOwner": "io/sculk/overlay/client/branding/SculkClientWindowIconPreview",
+      "replacementStaticDescriptor": "(Lcom/mojang/blaze3d/platform/Window;Lnet/minecraft/server/packs/PackMetadataResources;Lcom/mojang/blaze3d/platform/IconSet;)V"
+    },
+    {
+      "id": "client-chunk-decode-packet-boundary",
+      "expectedInvokeOffset": 9
+    },
+    {
+      "id": "client-chunk-decode-read-buffer-handoff",
+      "targetClass": "net/minecraft/world/level/chunk/LevelChunk.class",
+      "methodName": "replaceWithPacketData",
+      "methodDescriptor": "(IILnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData;)V",
+      "expectedInvokeOffset": 1
+    },
+    {
+      "id": "client-chunk-decode-owner-apply-scope",
+      "targetClass": "net/minecraft/client/multiplayer/ClientPacketListener.class",
+      "methodName": "handleLevelChunkWithLight",
+      "methodDescriptor": "(Lnet/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket;)V",
+      "expectedInvokeOwner": "net/minecraft/client/multiplayer/ClientChunkCache",
+      "expectedInvokeName": "replaceWithPacketData",
+      "expectedInvokeDescriptor": "(IILnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData;)Lnet/minecraft/world/level/chunk/LevelChunk;",
+      "expectedInvokeOffset": 35,
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/multiplayer/ClientChunkCache;IILnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData;)Lnet/minecraft/world/level/chunk/LevelChunk;"
+    },
+    {
+      "id": "client-chunk-decode-install-prepared-sections",
+      "methodDescriptor": "(IILnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData;)V",
+      "expectedInvokeOffset": 13
+    },
+    {
+      "id": "client-chunk-decode-skip-completed-section-read",
+      "methodDescriptor": "(IILnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData;)V",
+      "expectedInvokeOffset": 48
+    },
+    {
+      "id": "client-startup-logo-pipeline-left",
+      "expectedFieldDescriptor": "Lnet/minecraft/client/gui/GuiPipeline;",
+      "expectedFieldOffset": 359,
+      "replacementStaticDescriptor": "()Lnet/minecraft/client/gui/GuiPipeline;",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedFieldOwner": "net/minecraft/client/gui/GuiPipeline"
+    },
+    {
+      "id": "client-startup-logo-pipeline-right",
+      "expectedFieldDescriptor": "Lnet/minecraft/client/gui/GuiPipeline;",
+      "expectedFieldOffset": 397,
+      "replacementStaticDescriptor": "()Lnet/minecraft/client/gui/GuiPipeline;",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedFieldOwner": "net/minecraft/client/gui/GuiPipeline"
+    },
+    {
+      "id": "client-delete-world-warning-font",
+      "expectedInvokeOffset": 40
+    },
+    {
+      "id": "client-debug-text-width-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/client/gui/Font;Lnet/minecraft/client/gui/components/debug/DebugColumn$Side;I)Lnet/minecraft/client/renderer/Rect2i;",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Apply the same Sculk font to the exact 26.4 debug or tab layout and rendering call.",
+      "targetClass": "net/minecraft/client/gui/components/debug/DebugGroupContents.class",
+      "methodName": "extract",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/Font",
+      "expectedInvokeName": "width",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/network/chat/FormattedText;)I",
+      "expectedInvokeOffset": 44,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuFormattedTextWidth",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/FormattedText;)I",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-debug-text-placement-width-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/client/gui/Font;Lnet/minecraft/client/gui/components/debug/DebugColumn$Side;I)Lnet/minecraft/client/renderer/Rect2i;",
+      "expectedInvokeOffset": 187,
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Apply the same Sculk font to the exact 26.4 debug or tab layout and rendering call.",
+      "targetClass": "net/minecraft/client/gui/components/debug/DebugGroupContents.class",
+      "methodName": "extract",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/Font",
+      "expectedInvokeName": "width",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/network/chat/FormattedText;)I",
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuFormattedTextWidth",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/FormattedText;)I",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-debug-text-render-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/client/gui/Font;Lnet/minecraft/client/gui/components/debug/DebugColumn$Side;I)Lnet/minecraft/client/renderer/Rect2i;",
+      "expectedInvokeOffset": 350,
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Apply the same Sculk font to the exact 26.4 debug or tab layout and rendering call.",
+      "targetClass": "net/minecraft/client/gui/components/debug/DebugGroupContents.class",
+      "methodName": "extract",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/GuiGraphicsExtractor",
+      "expectedInvokeName": "text",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)V",
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuComponentTextWithShadowFlag",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)V",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-create-world-seed-hint-font",
+      "expectedInvokeOffset": 186
+    },
+    {
+      "id": "client-subtitle-first-width-font",
+      "expectedInvokeOffset": 254
+    },
+    {
+      "id": "client-subtitle-second-width-font",
+      "expectedInvokeOffset": 503
+    },
+    {
+      "id": "client-subtitle-left-arrow-width-font",
+      "expectedInvokeOffset": 289
+    },
+    {
+      "id": "client-subtitle-first-space-width-font",
+      "expectedInvokeOffset": 301
+    },
+    {
+      "id": "client-subtitle-right-arrow-width-font",
+      "expectedInvokeOffset": 314
+    },
+    {
+      "id": "client-subtitle-second-space-width-font",
+      "expectedInvokeOffset": 327
+    },
+    {
+      "id": "client-subtitle-active-arrow-width-font",
+      "expectedInvokeOffset": 658
+    },
+    {
+      "id": "client-subtitle-right-arrow-render-font",
+      "expectedInvokeOffset": 667
+    },
+    {
+      "id": "client-subtitle-left-arrow-render-font",
+      "expectedInvokeOffset": 698
+    },
+    {
+      "id": "client-subtitle-label-render-font",
+      "expectedInvokeOffset": 721
+    },
+    {
+      "id": "client-advancements-empty-state-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedInvokeOffset": 95
+    },
+    {
+      "id": "client-advancements-remove-sad-footer",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedFieldOffset": 103
+    },
+    {
+      "id": "client-advancements-window-heading-font-white",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedInvokeOffset": 201
+    },
+    {
+      "id": "client-advancement-entry-title-font",
+      "methodDescriptor": "(Lnet/minecraft/client/Minecraft;Lnet/minecraft/advancements/AdvancementNode;Lnet/minecraft/advancements/DisplayInfo;)V",
+      "expectedInvokeName": "title",
+      "expectedInvokeOffset": 36
+    },
+    {
+      "id": "client-advancement-entry-description-font",
+      "methodDescriptor": "(Lnet/minecraft/client/Minecraft;Lnet/minecraft/advancements/AdvancementNode;Lnet/minecraft/advancements/DisplayInfo;)V",
+      "expectedInvokeName": "description",
+      "expectedInvokeOffset": 142
+    },
+    {
+      "id": "client-selected-item-name-width-font",
+      "targetClass": "net/minecraft/client/gui/Hud.class",
+      "expectedInvokeOffset": 70
+    },
+    {
+      "id": "client-selected-item-name-font",
+      "targetClass": "net/minecraft/client/gui/Hud.class",
+      "expectedInvokeOffset": 159
+    },
+    {
+      "id": "client-rich-item-tooltip-font",
+      "methodName": "createTooltipComponents",
+      "methodDescriptor": "(Ljava/util/List;Ljava/util/Optional;)Ljava/util/List;",
+      "expectedInvokeOffset": 1
+    },
+    {
+      "id": "client-mesh-task-stable-priority-queue",
+      "expectedNewOffset": 5,
+      "expectedConstructorOffset": 9
+    },
+    {
+      "id": "brand-client-title-screen-version",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
+    },
+    {
+      "id": "client-resource-pack-display-name",
+      "expectedInvokeOffset": 16
+    },
+    {
+      "id": "client-standard-menu-button-label-font",
+      "expectedInvokeOffset": 3
+    },
+    {
+      "id": "client-standard-menu-slider-label-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedInvokeOffset": 91
+    },
+    {
+      "id": "client-menu-tab-label-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/ActiveTextCollector;)V",
+      "targetClass": "net/minecraft/client/gui/components/tabs/MenuTabBar$MenuTabButton.class",
+      "methodName": "extractLabel",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/components/tabs/MenuTabBar$MenuTabButton",
+      "expectedInvokeName": "getMessage",
+      "expectedInvokeOffset": 51,
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/components/tabs/MenuTabBar$MenuTabButton;)Lnet/minecraft/network/chat/Component;"
+    },
+    {
+      "id": "client-static-string-widget-render-font",
+      "expectedInvokeOffset": 1
+    },
+    {
+      "id": "client-static-string-widget-max-width-font",
+      "expectedInvokeOffset": 24
+    },
+    {
+      "id": "client-static-string-widget-initial-width-font",
+      "expectedInvokeOffset": 5
+    },
+    {
+      "id": "client-static-string-widget-updated-width-font",
+      "expectedInvokeOffset": 11
+    },
+    {
+      "id": "client-generic-message-font",
+      "expectedInvokeOffset": 12
+    },
+    {
+      "id": "client-title-screen-copyright-font",
+      "expectedInvokeOffset": 18
+    },
+    {
+      "id": "client-title-screen-version-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedInvokeOffset": 241
+    },
+    {
+      "id": "client-level-loading-message-font",
+      "expectedInvokeOffset": 3
+    },
+    {
+      "id": "client-splash-text-width-font",
+      "expectedInvokeOffset": 5
+    },
+    {
+      "id": "client-splash-text-render-font",
+      "expectedInvokeOffset": 137
+    },
+    {
+      "id": "client-inventory-title-label-white",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedOffset": 17
+    },
+    {
+      "id": "client-inventory-title-label-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedFieldOffset": 6
+    },
+    {
+      "id": "client-container-title-label-font-white",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedInvokeOffset": 21
+    },
+    {
+      "id": "client-container-inventory-label-font-white",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedInvokeOffset": 45
+    },
+    {
+      "id": "client-creative-category-label-font-white",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedInvokeOffset": 28
+    },
+    {
+      "id": "client-resource-pack-available-title-font",
+      "expectedFieldOffset": 185
+    },
+    {
+      "id": "client-resource-pack-selected-title-font",
+      "expectedFieldOffset": 224
+    },
+    {
+      "id": "client-language-accuracy-warning-font",
+      "expectedFieldOffset": 34
+    },
+    {
+      "id": "client-game-mode-switcher-current-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedInvokeOffset": 31
+    },
+    {
+      "id": "client-game-mode-switcher-help-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+      "expectedInvokeOffset": 58
+    },
+    {
+      "id": "client-statistics-general-label-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V",
+      "expectedInvokeOffset": 78
+    },
+    {
+      "id": "client-statistics-general-value-width-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V",
+      "expectedInvokeOffset": 116
+    },
+    {
+      "id": "client-statistics-general-value-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V",
+      "expectedInvokeOffset": 125
+    },
+    {
+      "id": "client-statistics-item-value-width-font",
+      "expectedInvokeOffset": 59
+    },
+    {
+      "id": "client-statistics-item-value-font",
+      "expectedInvokeOffset": 76
+    },
+    {
+      "id": "client-statistics-mob-name-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V",
+      "expectedInvokeOffset": 28
+    },
+    {
+      "id": "client-statistics-mob-kills-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V",
+      "expectedInvokeOffset": 92
+    },
+    {
+      "id": "client-statistics-mob-killed-by-font",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V",
+      "expectedInvokeOffset": 158
+    },
+    {
+      "id": "client-player-chat-colon-format",
+      "expectedInvokeOffset": 12
+    },
+    {
+      "id": "client-options-root-title-font",
+      "expectedInvokeOffset": 3
+    },
+    {
+      "id": "client-options-subscreen-title-font",
+      "expectedInvokeOffset": 12
+    },
+    {
+      "id": "client-create-flat-world-title-font",
+      "expectedInvokeOffset": 12
+    },
+    {
+      "id": "client-credits-title-font",
+      "expectedInvokeOffset": 11
+    },
+    {
+      "id": "client-out-of-memory-title-font",
+      "expectedInvokeOffset": 11
+    },
+    {
+      "id": "client-advancements-title-font",
+      "expectedInvokeOffset": 11
+    },
+    {
+      "id": "client-waiting-response-title-font",
+      "expectedInvokeOffset": 15
+    },
+    {
+      "id": "client-join-multiplayer-title-font",
+      "expectedInvokeOffset": 12
+    },
+    {
+      "id": "client-report-reason-title-font",
+      "expectedInvokeOffset": 11
+    },
+    {
+      "id": "client-confirm-experimental-details-title-font",
+      "expectedInvokeOffset": 11
+    },
+    {
+      "id": "client-experiments-title-font",
+      "expectedInvokeOffset": 11
+    },
+    {
+      "id": "client-realms-client-outdated-title-font",
+      "expectedInvokeOffset": 11
+    },
+    {
+      "id": "client-realms-create-realm-title-font",
+      "expectedInvokeOffset": 12
+    },
+    {
+      "id": "client-realms-pending-invites-title-font",
+      "expectedInvokeOffset": 15
+    },
+    {
+      "id": "client-realms-backup-info-title-font",
+      "expectedInvokeOffset": 11
+    },
+    {
+      "id": "client-realms-backup-title-font",
+      "expectedInvokeOffset": 11
+    },
+    {
+      "id": "client-realms-invite-title-font",
+      "expectedInvokeOffset": 11
+    },
+    {
+      "id": "client-expose-sculk-resource-namespace",
+      "expectedInvokeOffset": 27
+    },
+    {
+      "id": "client-video-settings-title-font",
+      "expectedInvokeOffset": 3
+    },
+    {
+      "id": "client-global-component-text-font",
+      "expectedInvokeOffset": 3
+    },
+    {
+      "id": "client-global-centered-component-text-font",
+      "expectedInvokeOffset": 1
+    },
+    {
+      "id": "client-global-string-text-font",
+      "expectedInvokeOffset": 11
+    },
+    {
+      "id": "client-global-multiline-text-font",
+      "expectedInvokeOffset": 5
+    },
+    {
+      "id": "client-book-page-number-font",
+      "expectedInvokeOffset": 92
+    },
+    {
+      "id": "client-system-toast-font",
+      "expectedInvokeOffset": 10
+    },
+    {
+      "id": "client-tutorial-toast-title-font",
+      "expectedInvokeOffset": 46
+    },
+    {
+      "id": "client-tutorial-toast-message-font",
+      "expectedInvokeOffset": 69
+    },
+    {
+      "id": "client-end-poem-font",
+      "expectedInvokeOffset": 20
+    },
+    {
+      "id": "client-end-credits-font",
+      "expectedInvokeOffset": 28
+    },
+    {
+      "id": "client-text-display-entity-font",
+      "expectedInvokeOffset": 6
+    },
+    {
+      "id": "client-map-decoration-label-width-font",
+      "methodName": "submit",
+      "expectedInvokeOffset": 217
+    },
+    {
+      "id": "client-map-decoration-label-font",
+      "methodName": "submit",
+      "expectedInvokeOffset": 321
+    },
+    {
+      "id": "client-item-tooltip-font",
+      "expectedInvokeOffset": 7
+    },
+    {
+      "id": "client-formatted-tooltip-font",
+      "expectedInvokeOffset": 3
+    },
+    {
+      "id": "client-component-list-tooltip-font",
+      "expectedInvokeOffset": 3
+    },
+    {
+      "id": "client-positioned-formatted-tooltip-font",
+      "expectedInvokeOffset": 3
+    },
+    {
+      "id": "client-menu-tooltip-font",
+      "expectedInvokeOffset": 8
+    },
+    {
+      "id": "client-recipe-search-hint-font",
+      "expectedInvokeOffset": 222
+    },
+    {
+      "id": "client-recipe-filter-tooltip-font",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;)Lnet/minecraft/client/gui/components/Tooltip;",
+      "expectedInvokeOffset": 12,
+      "replacementStaticDescriptor": "(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;)Lnet/minecraft/client/gui/components/Tooltip;"
+    },
+    {
+      "id": "client-creative-tab-tooltip-font",
+      "methodName": "init",
+      "methodDescriptor": "()V",
+      "expectedInvokeOwner": "net/minecraft/world/item/CreativeModeTab",
+      "expectedInvokeName": "getDisplayName",
+      "expectedInvokeDescriptor": "()Lnet/minecraft/network/chat/Component;",
+      "expectedInvokeOffset": 286,
+      "replacementStaticName": "menuCreativeTabTitle",
+      "replacementStaticDescriptor": "(Lnet/minecraft/world/item/CreativeModeTab;)Lnet/minecraft/network/chat/Component;"
+    },
+    {
+      "id": "client-advancement-toast-title-font",
+      "expectedInvokeOffset": 53
+    },
+    {
+      "id": "client-advancement-toast-type-single-line-font",
+      "expectedInvokeOffset": 108
+    },
+    {
+      "id": "client-advancement-toast-type-multiline-font",
+      "expectedInvokeOffset": 197
+    },
+    {
+      "id": "brand-client-debug-server-name",
+      "methodName": "lambda$display$0",
+      "methodDescriptor": "(Lnet/minecraft/world/level/Level;Lnet/minecraft/client/server/IntegratedServer;Lnet/minecraft/client/multiplayer/ClientPacketListener;Lnet/minecraft/client/gui/components/debug/DebugFact;)V",
+      "expectedInvokeOffset": 157
+    },
+    {
+      "id": "client-social-interactions-title-font",
+      "methodName": "<clinit>",
+      "methodDescriptor": "()V",
+      "expectedInvokeOpcode": "invokestatic",
+      "expectedInvokeOwner": "net/minecraft/network/chat/Component",
+      "expectedInvokeName": "translatable",
+      "expectedInvokeDescriptor": "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;",
+      "expectedInvokeOffset": 13,
+      "replacementStaticName": "menuScreenTranslation",
+      "replacementStaticDescriptor": "(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;"
+    },
+    {
+      "id": "brand-client-debug-integrated-server-label",
+      "methodName": "lambda$display$0",
+      "methodDescriptor": "(Lnet/minecraft/world/level/Level;Lnet/minecraft/client/server/IntegratedServer;Lnet/minecraft/client/multiplayer/ClientPacketListener;Lnet/minecraft/client/gui/components/debug/DebugFact;)V",
+      "expectedValue": "Integrated",
+      "replacementValue": "Sculk"
+    }
+  ],
+  "steps": [
+    {
+      "id": "client-world-options-general-header-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Render the World Options General header in plain MinecraftFive-Regular without vanilla underline decoration.",
+      "targetClass": "net/minecraft/client/gui/screens/WorldOptionsScreen.class",
+      "methodName": "<clinit>",
+      "methodDescriptor": "()V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/network/chat/MutableComponent",
+      "expectedInvokeName": "withStyle",
+      "expectedInvokeDescriptor": "([Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;",
+      "expectedInvokeOffset": 31,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuPlainGroupHeader",
+      "replacementStaticDescriptor": "(Lnet/minecraft/network/chat/MutableComponent;[Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;",
+      "allowRepeatedTarget": true,
+      "requiredMethodStringConstant": "options.worldOptions.general.title"
+    },
+    {
+      "id": "client-world-options-multiplayer-header-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Render the World Options Multiplayer header in plain MinecraftFive-Regular without vanilla underline decoration.",
+      "targetClass": "net/minecraft/client/gui/screens/WorldOptionsScreen.class",
+      "methodName": "<clinit>",
+      "methodDescriptor": "()V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/network/chat/MutableComponent",
+      "expectedInvokeName": "withStyle",
+      "expectedInvokeDescriptor": "([Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;",
+      "expectedInvokeOffset": 212,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuPlainGroupHeader",
+      "replacementStaticDescriptor": "(Lnet/minecraft/network/chat/MutableComponent;[Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;",
+      "allowRepeatedTarget": true,
+      "requiredMethodStringConstant": "options.worldOptions.multiplayer.title"
+    },
+    {
+      "id": "inject-client-settings-value-sets-class",
+      "type": "copyOwnedClass",
+      "description": "Inject Sculk-owned client settings value sets for Maximum and rounded audio values.",
+      "source": "net/minecraft/client/SculkOptionValueSets.class",
+      "target": "net/minecraft/client/SculkOptionValueSets.class"
+    },
+    {
+      "id": "inject-client-settings-rounded-sound-value-set-class",
+      "type": "copyOwnedClass",
+      "description": "Inject Sculk-owned rounded audio value set implementation.",
+      "source": "net/minecraft/client/SculkOptionValueSets$RoundedSoundValueSet.class",
+      "target": "net/minecraft/client/SculkOptionValueSets$RoundedSoundValueSet.class"
+    },
+    {
+      "id": "inject-client-settings-full-bright-value-set-class",
+      "type": "copyOwnedClass",
+      "description": "Inject Sculk-owned Maximum gamma value set implementation.",
+      "source": "net/minecraft/client/SculkOptionValueSets$GammaFullBrightValueSet.class",
+      "target": "net/minecraft/client/SculkOptionValueSets$GammaFullBrightValueSet.class"
+    },
+    {
+      "id": "inject-client-mouse-focus-owner",
+      "type": "copyOwnedClass",
+      "description": "Inject the Sculk mouse-interaction focus-owner adapter.",
+      "source": "io/sculk/overlay/client/ui/SculkMouseFocus.class",
+      "target": "io/sculk/overlay/client/ui/SculkMouseFocus.class"
+    },
+    {
+      "id": "inject-client-active-screen-access",
+      "type": "copyOwnedClass",
+      "description": "Inject the exact-version active-screen accessor used by the focus-owner adapter.",
+      "source": "io/sculk/overlay/client/ui/SculkActiveScreenAccess.class",
+      "target": "io/sculk/overlay/client/ui/SculkActiveScreenAccess.class"
+    },
+    {
+      "id": "client-distant-edge-antialiasing",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Run the owned distant-edge filter for normal and extended view distances after the exact world render call and before hand and UI rendering.",
+      "targetClass": "net/minecraft/client/renderer/GameRenderer.class",
+      "methodName": "renderLevel",
+      "methodDescriptor": "()V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/renderer/LevelRenderer",
+      "expectedInvokeName": "render",
+      "expectedInvokeDescriptor": "(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Z)V",
+      "expectedInvokeOffset": 337,
+      "replacementStaticOwner": "io/sculk/overlay/client/render/SculkDistantEdgeAntialiasing",
+      "replacementStaticName": "renderAndApply",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/renderer/LevelRenderer;Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Z)V"
+    },
+    {
+      "id": "client-block-outline-final-world-projection",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Capture the exact hurt- and view-bob-adjusted world projection used by the frame so the analytic block outline remains locked to world geometry.",
+      "targetClass": "net/minecraft/client/renderer/GameRenderer.class",
+      "methodName": "renderLevel",
+      "methodDescriptor": "()V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/renderer/ProjectionMatrixBuffer",
+      "expectedInvokeName": "getBuffer",
+      "expectedInvokeDescriptor": "(Lorg/joml/Matrix4f;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;",
+      "expectedInvokeOffset": 250,
+      "replacementStaticOwner": "io/sculk/overlay/client/render/SculkWorldSupersamplingRuntime",
+      "replacementStaticName": "captureFinalWorldProjection",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/renderer/ProjectionMatrixBuffer;Lorg/joml/Matrix4f;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;"
+    },
+    {
+      "id": "client-world-supersampling-main-target-161",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Select the owned scaled world target for the exact frame-graph import.",
+      "targetClass": "net/minecraft/client/renderer/LevelRenderer.class",
+      "methodName": "render",
+      "methodDescriptor": "(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Z)V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/renderer/GameRenderer",
+      "expectedInvokeName": "mainRenderTarget",
+      "expectedInvokeDescriptor": "()Lcom/mojang/blaze3d/pipeline/RenderTarget;",
+      "expectedInvokeOffset": 165,
+      "replacementStaticOwner": "io/sculk/overlay/client/render/SculkDistantEdgeAntialiasing",
+      "replacementStaticName": "mainRenderTarget",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/renderer/GameRenderer;)Lcom/mojang/blaze3d/pipeline/RenderTarget;",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-world-supersampling-width-target-174",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Select the owned scaled world target for the exact frame-graph width.",
+      "targetClass": "net/minecraft/client/renderer/LevelRenderer.class",
+      "methodName": "render",
+      "methodDescriptor": "(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Z)V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/renderer/GameRenderer",
+      "expectedInvokeName": "mainRenderTarget",
+      "expectedInvokeDescriptor": "()Lcom/mojang/blaze3d/pipeline/RenderTarget;",
+      "expectedInvokeOffset": 178,
+      "replacementStaticOwner": "io/sculk/overlay/client/render/SculkDistantEdgeAntialiasing",
+      "replacementStaticName": "mainRenderTarget",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/renderer/GameRenderer;)Lcom/mojang/blaze3d/pipeline/RenderTarget;",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-world-supersampling-height-target-186",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Select the owned scaled world target for the exact frame-graph height.",
+      "targetClass": "net/minecraft/client/renderer/LevelRenderer.class",
+      "methodName": "render",
+      "methodDescriptor": "(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Z)V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/renderer/GameRenderer",
+      "expectedInvokeName": "mainRenderTarget",
+      "expectedInvokeDescriptor": "()Lcom/mojang/blaze3d/pipeline/RenderTarget;",
+      "expectedInvokeOffset": 190,
+      "replacementStaticOwner": "io/sculk/overlay/client/render/SculkDistantEdgeAntialiasing",
+      "replacementStaticName": "mainRenderTarget",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/renderer/GameRenderer;)Lcom/mojang/blaze3d/pipeline/RenderTarget;",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-world-supersampling-block-outline-width",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Route the exact selected-block outline through the temporally aligned analytic renderer with a two-pixel minimum width.",
+      "targetClass": "net/minecraft/client/renderer/LevelRenderer.class",
+      "methodName": "submitHitOutline",
+      "methodDescriptor": "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/state/level/BlockOutlineRenderState;IFZ)V",
+      "expectedInvokeOpcode": "invokeinterface",
+      "expectedInvokeOwner": "net/minecraft/client/renderer/SubmitNodeCollector",
+      "expectedInvokeName": "submitShapeOutline",
+      "expectedInvokeDescriptor": "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/client/renderer/rendertype/RenderType;IFZ)V",
+      "expectedInvokeOffset": 143,
+      "replacementStaticOwner": "io/sculk/overlay/client/render/SculkWorldSupersamplingRuntime",
+      "replacementStaticName": "submitBlockOutline",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/renderer/SubmitNodeCollector;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/client/renderer/rendertype/RenderType;IFZ)V",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-block-outline-alpha-128",
+      "type": "bytecodeReplaceExactIntConstant",
+      "description": "Raise the exact normal selected-block outline alpha from 102/255 to 128/255.",
+      "targetClass": "net/minecraft/client/renderer/LevelRenderer.class",
+      "methodName": "submitBlockOutline",
+      "methodDescriptor": "(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/LevelRenderState;)V",
+      "expectedOpcode": "bipush",
+      "expectedValue": 102,
+      "replacementValue": 128,
+      "expectedOffset": 116
+    },
+    {
+      "id": "client-world-supersampling-video-option-195",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Append the owned world-supersampling percentage option to the final right-hand quality slot.",
+      "targetClass": "net/minecraft/client/gui/screens/options/VideoSettingsScreen.class",
+      "methodName": "addOptions",
+      "methodDescriptor": "()V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/components/OptionsList",
+      "expectedInvokeName": "addSmall",
+      "expectedInvokeDescriptor": "([Lnet/minecraft/client/OptionInstance;)V",
+      "expectedInvokeOffset": 192,
+      "replacementStaticOwner": "io/sculk/overlay/client/render/SculkWorldSupersamplingOption",
+      "replacementStaticName": "addQualityWithSupersampling",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/components/OptionsList;[Lnet/minecraft/client/OptionInstance;)V",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "hook-client-distant-edge-antialiasing-close",
+      "type": "bytecodeHook",
+      "description": "Release the owned scratch render target before the vanilla game renderer closes.",
+      "targetClass": "net/minecraft/client/renderer/GameRenderer.class",
+      "methodName": "close",
+      "methodDescriptor": "()V",
+      "hookClass": "io/sculk/overlay/client/render/SculkDistantEdgeAntialiasing",
+      "hookMethodName": "close",
+      "hookMethodDescriptor": "()V"
+    },
+    {
+      "id": "client-mouse-navigation-focus-owner",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Do not write mouse focus back to a parent screen after its interaction opened another screen.",
+      "targetClass": "net/minecraft/client/gui/components/events/ContainerEventHandler.class",
+      "methodName": "mouseClicked",
+      "methodDescriptor": "(Lnet/minecraft/client/input/MouseButtonEvent;Z)Z",
+      "expectedClassSha256": "bb95a70678c47dd2b178bb78ebd02a7f872cf454a3ce0f39b2421247e7b40c56",
+      "expectedInvokeOpcode": "invokeinterface",
+      "expectedInvokeOwner": "net/minecraft/client/gui/components/events/ContainerEventHandler",
+      "expectedInvokeName": "setFocused",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/client/gui/components/events/GuiEventListener;)V",
+      "expectedInvokeOffset": 62,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMouseFocus",
+      "replacementStaticName": "setFocusedAfterMouseInteraction",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/components/events/ContainerEventHandler;Lnet/minecraft/client/gui/components/events/GuiEventListener;)V"
+    },
+    {
+      "id": "client-options-group-header-focusable-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Apply the embedded MinecraftFive-Regular face to every OptionsList group header and remove its underline.",
+      "targetClass": "net/minecraft/client/gui/components/OptionsList$HeaderEntry.class",
+      "methodName": "<init>",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/network/chat/Component;I)V",
+      "expectedInvokeOpcode": "invokestatic",
+      "expectedInvokeOwner": "net/minecraft/client/gui/components/FocusableTextWidget",
+      "expectedInvokeName": "builder",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;)Lnet/minecraft/client/gui/components/FocusableTextWidget$Builder;",
+      "expectedInvokeOffset": 20,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuGroupHeader",
+      "replacementStaticDescriptor": "(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;)Lnet/minecraft/client/gui/components/FocusableTextWidget$Builder;"
+    },
+    {
+      "id": "client-world-options-title-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Apply the embedded MinecraftFive-Regular face to the World Options title.",
+      "targetClass": "net/minecraft/client/gui/screens/WorldOptionsScreen.class",
+      "methodName": "init",
+      "methodDescriptor": "()V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/layouts/HeaderAndFooterLayout",
+      "expectedInvokeName": "addTitleHeader",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;)V",
+      "expectedInvokeOffset": 11,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "addMenuTitleHeader",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;)V"
+    },
+    {
+      "id": "client-realms-join-code-title-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Apply the embedded MinecraftFive-Regular face to the Realms join-by-code title.",
+      "targetClass": "com/mojang/realmsclient/gui/screens/RealmsJoinRealmWithCodeScreen.class",
+      "methodName": "init",
+      "methodDescriptor": "()V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/layouts/HeaderAndFooterLayout",
+      "expectedInvokeName": "addTitleHeader",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;)V",
+      "expectedInvokeOffset": 11,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "addMenuTitleHeader",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;)V"
+    },
+    {
+      "id": "client-realms-edit-invite-code-title-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Apply the embedded MinecraftFive-Regular face to the Realms edit-invite-code title.",
+      "targetClass": "com/mojang/realmsclient/gui/screens/configuration/RealmsEditInviteCodeScreen.class",
+      "methodName": "init",
+      "methodDescriptor": "()V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/layouts/HeaderAndFooterLayout",
+      "expectedInvokeName": "addTitleHeader",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;)V",
+      "expectedInvokeOffset": 11,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "addMenuTitleHeader",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;)V"
+    },
+    {
+      "id": "client-startup-background-dark-blue",
+      "type": "bytecodeReplaceExactIntConstant",
+      "description": "Set the vanilla dark startup background blue channel to the Sculk value.",
+      "targetClass": "net/minecraft/client/gui/screens/LoadingOverlay.class",
+      "methodName": "<clinit>",
+      "methodDescriptor": "()V",
+      "expectedOpcode": "iconst_0",
+      "expectedValue": 0,
+      "replacementValue": 32,
+      "expectedOffset": 36
+    },
+    {
+      "id": "client-startup-background-dark-green",
+      "type": "bytecodeReplaceExactIntConstant",
+      "description": "Set the vanilla dark startup background green channel to the Sculk value.",
+      "targetClass": "net/minecraft/client/gui/screens/LoadingOverlay.class",
+      "methodName": "<clinit>",
+      "methodDescriptor": "()V",
+      "expectedOpcode": "iconst_0",
+      "expectedValue": 0,
+      "replacementValue": 24,
+      "expectedOffset": 35
+    },
+    {
+      "id": "client-startup-background-dark-red",
+      "type": "bytecodeReplaceExactIntConstant",
+      "description": "Set the vanilla dark startup background red channel to the Sculk value.",
+      "targetClass": "net/minecraft/client/gui/screens/LoadingOverlay.class",
+      "methodName": "<clinit>",
+      "methodDescriptor": "()V",
+      "expectedOpcode": "iconst_0",
+      "expectedValue": 0,
+      "replacementValue": 8,
+      "expectedOffset": 34
+    },
+    {
+      "id": "client-startup-background-blue",
+      "type": "bytecodeReplaceExactIntConstant",
+      "description": "Set the vanilla startup background blue channel to the Sculk value.",
+      "targetClass": "net/minecraft/client/gui/screens/LoadingOverlay.class",
+      "methodName": "<clinit>",
+      "methodDescriptor": "()V",
+      "expectedOpcode": "bipush",
+      "expectedValue": 61,
+      "replacementValue": 32,
+      "expectedOffset": 23
+    },
+    {
+      "id": "client-startup-background-green",
+      "type": "bytecodeReplaceExactIntConstant",
+      "description": "Set the vanilla startup background green channel to the Sculk value.",
+      "targetClass": "net/minecraft/client/gui/screens/LoadingOverlay.class",
+      "methodName": "<clinit>",
+      "methodDescriptor": "()V",
+      "expectedOpcode": "bipush",
+      "expectedValue": 50,
+      "replacementValue": 24,
+      "expectedOffset": 21
+    },
+    {
+      "id": "client-startup-background-red",
+      "type": "bytecodeReplaceExactIntConstant",
+      "description": "Set the vanilla startup background red channel to the Sculk value.",
+      "targetClass": "net/minecraft/client/gui/screens/LoadingOverlay.class",
+      "methodName": "<clinit>",
+      "methodDescriptor": "()V",
+      "expectedOpcode": "sipush",
+      "expectedValue": 239,
+      "replacementValue": 8,
+      "expectedOffset": 18
+    },
+    {
+      "id": "client-startup-progress-green",
+      "type": "bytecodeReplaceExactIntConstant",
+      "description": "Set the vanilla startup progress green channel to the Sculk value.",
+      "targetClass": "net/minecraft/client/gui/screens/LoadingOverlay.class",
+      "methodName": "extractProgressBar",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIF)V",
+      "expectedOpcode": "sipush",
+      "expectedValue": 255,
+      "replacementValue": 248,
+      "expectedOffset": 32
+    },
+    {
+      "id": "client-startup-progress-red",
+      "type": "bytecodeReplaceExactIntConstant",
+      "description": "Set the vanilla startup progress red channel to the Sculk value.",
+      "targetClass": "net/minecraft/client/gui/screens/LoadingOverlay.class",
+      "methodName": "extractProgressBar",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIF)V",
+      "expectedOpcode": "sipush",
+      "expectedValue": 255,
+      "replacementValue": 32,
+      "expectedOffset": 29
+    },
+    {
+      "id": "client-audio-rounded-value-set",
+      "type": "bytecodeReplaceExactFieldAccess",
+      "description": "Replace the sound-option UnitDouble value set with the Sculk rounded audio value set.",
+      "targetClass": "net/minecraft/client/Options.class",
+      "methodName": "createSoundSliderOptionInstance",
+      "methodDescriptor": "(Ljava/lang/String;Lnet/minecraft/sounds/SoundSource;)Lnet/minecraft/client/OptionInstance;",
+      "expectedFieldOpcode": "getstatic",
+      "expectedFieldOwner": "net/minecraft/client/OptionInstance$UnitDouble",
+      "expectedFieldName": "INSTANCE",
+      "expectedFieldDescriptor": "Lnet/minecraft/client/OptionInstance$UnitDouble;",
+      "expectedFieldOffset": 13,
+      "replacementStaticOwner": "net/minecraft/client/SculkOptionValueSets",
+      "replacementStaticName": "roundedSoundUnitDouble",
+      "replacementStaticDescriptor": "()Lnet/minecraft/client/OptionInstance$ValueSet;"
+    },
+    {
+      "id": "client-inactivity-fps-label",
+      "type": "replaceExactStringConstant",
+      "description": "Route only the 26.4 inactivity FPS option caption through the owned capitalization-preserving translation.",
+      "targetClass": "net/minecraft/client/Options.class",
+      "methodName": "<init>",
+      "methodDescriptor": "(Lnet/minecraft/client/Minecraft;Ljava/io/File;)V",
+      "expectedValue": "options.inactivityFpsLimit",
+      "replacementValue": "sculk.options.inactivityFpsLimit"
+    },
+    {
+      "id": "client-anisotropic-filtering-16x-ceiling",
+      "type": "bytecodeReplaceExactIntConstant",
+      "description": "Raise the anisotropic filtering exponent ceiling from 3 (8x) to 4 (16x), retaining Mojang's device-limit clamp.",
+      "targetClass": "net/minecraft/client/Options.class",
+      "methodName": "<init>",
+      "methodDescriptor": "(Lnet/minecraft/client/Minecraft;Ljava/io/File;)V",
+      "expectedOpcode": "iconst_3",
+      "expectedValue": 3,
+      "expectedOffset": 1483,
+      "requiredContextStringConstant": "options.maxAnisotropy",
+      "contextBefore": 24,
+      "contextAfter": 0,
+      "replacementValue": 4
+    },
+    {
+      "id": "client-render-distance-64-ceiling",
+      "type": "bytecodeReplaceExactIntConstant",
+      "description": "Raise the selectable render-distance ceiling from 32 to 64 while retaining Minecraft's default value.",
+      "targetClass": "net/minecraft/client/Options.class",
+      "methodName": "<init>",
+      "methodDescriptor": "(Lnet/minecraft/client/Minecraft;Ljava/io/File;)V",
+      "expectedOpcode": "bipush",
+      "expectedValue": 32,
+      "replacementValue": 64,
+      "expectedOffset": 5203,
+      "requiredContextStringConstant": "options.renderDistance",
+      "contextBefore": 24,
+      "contextAfter": 0
+    },
+    {
+      "id": "client-simulation-distance-64-ceiling",
+      "type": "bytecodeReplaceExactIntConstant",
+      "description": "Raise the selectable simulation-distance ceiling from 32 to 64 while retaining Minecraft's default value.",
+      "targetClass": "net/minecraft/client/Options.class",
+      "methodName": "<init>",
+      "methodDescriptor": "(Lnet/minecraft/client/Minecraft;Ljava/io/File;)V",
+      "expectedOpcode": "bipush",
+      "expectedValue": 32,
+      "replacementValue": 64,
+      "expectedOffset": 5266,
+      "requiredContextStringConstant": "options.simulationDistance",
+      "contextBefore": 36,
+      "contextAfter": 0
+    },
+    {
+      "id": "client-brightness-full-bright-value-set",
+      "type": "bytecodeReplaceExactFieldAccess",
+      "description": "Replace the gamma UnitDouble value set with the Sculk Maximum value set.",
+      "targetClass": "net/minecraft/client/Options.class",
+      "methodName": "<init>",
+      "methodDescriptor": "(Lnet/minecraft/client/Minecraft;Ljava/io/File;)V",
+      "expectedFieldOpcode": "getstatic",
+      "expectedFieldOwner": "net/minecraft/client/OptionInstance$UnitDouble",
+      "expectedFieldName": "INSTANCE",
+      "expectedFieldDescriptor": "Lnet/minecraft/client/OptionInstance$UnitDouble;",
+      "expectedFieldOffset": 4764,
+      "requiredContextStringConstant": "options.gamma",
+      "contextBefore": 24,
+      "contextAfter": 0,
+      "replacementStaticOwner": "net/minecraft/client/SculkOptionValueSets",
+      "replacementStaticName": "fullBrightGammaUnitDouble",
+      "replacementStaticDescriptor": "()Lnet/minecraft/client/OptionInstance$ValueSet;"
+    },
+    {
+      "id": "client-brightness-full-bright-label",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Display Maximum for the reserved gamma slider state.",
+      "targetClass": "net/minecraft/client/Options.class",
+      "methodName": "*",
+      "methodDescriptor": "(Lnet/minecraft/network/chat/Component;Ljava/lang/Double;)Lnet/minecraft/network/chat/Component;",
+      "requiredMethodStringConstant": "options.gamma.max",
+      "expectedInvokeOpcode": "invokestatic",
+      "expectedInvokeOwner": "net/minecraft/client/Options",
+      "expectedInvokeName": "genericValueLabel",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/network/chat/Component;I)Lnet/minecraft/network/chat/Component;",
+      "expectedInvokeOffset": 61,
+      "replacementStaticOwner": "net/minecraft/client/SculkOptionValueSets",
+      "replacementStaticName": "gammaValueLabel",
+      "replacementStaticDescriptor": "(Lnet/minecraft/network/chat/Component;I)Lnet/minecraft/network/chat/Component;"
+    },
+    {
+      "id": "client-brightness-full-bright-effective-lightmap",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Use the Sculk Maximum effective gamma value for the lightmap handoff.",
+      "targetClass": "net/minecraft/client/renderer/LightmapRenderStateExtractor.class",
+      "methodName": "extract",
+      "methodDescriptor": "(Lnet/minecraft/client/renderer/state/LightmapRenderState;F)V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "java/lang/Double",
+      "expectedInvokeName": "floatValue",
+      "expectedInvokeDescriptor": "()F",
+      "expectedInvokeOffset": 260,
+      "replacementStaticOwner": "net/minecraft/client/SculkOptionValueSets",
+      "replacementStaticName": "gammaEffectiveFloat",
+      "replacementStaticDescriptor": "(Ljava/lang/Double;)F",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-debug-fact-width-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Apply the same Sculk font to the exact 26.4 debug or tab layout and rendering call.",
+      "targetClass": "net/minecraft/client/gui/components/debug/DebugGroupContents.class",
+      "methodName": "extract",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/client/gui/Font;Lnet/minecraft/client/gui/components/debug/DebugColumn$Side;I)Lnet/minecraft/client/renderer/Rect2i;",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/Font",
+      "expectedInvokeName": "width",
+      "expectedInvokeDescriptor": "(Ljava/lang/String;)I",
+      "expectedInvokeOffset": 457,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuDebugTextWidth",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/Font;Ljava/lang/String;)I",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-debug-fact-key-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Apply the same Sculk font to the exact 26.4 debug or tab layout and rendering call.",
+      "targetClass": "net/minecraft/client/gui/components/debug/DebugGroupContents.class",
+      "methodName": "extract",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/client/gui/Font;Lnet/minecraft/client/gui/components/debug/DebugColumn$Side;I)Lnet/minecraft/client/renderer/Rect2i;",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/GuiGraphicsExtractor",
+      "expectedInvokeName": "text",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/client/gui/Font;Ljava/lang/String;IIIZ)V",
+      "expectedInvokeOffset": 467,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuDebugText",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;Ljava/lang/String;IIIZ)V",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-debug-fact-value-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Apply the same Sculk font to the exact 26.4 debug or tab layout and rendering call.",
+      "targetClass": "net/minecraft/client/gui/components/debug/DebugGroupContents.class",
+      "methodName": "extract",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/client/gui/Font;Lnet/minecraft/client/gui/components/debug/DebugColumn$Side;I)Lnet/minecraft/client/renderer/Rect2i;",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/GuiGraphicsExtractor",
+      "expectedInvokeName": "text",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)V",
+      "expectedInvokeOffset": 492,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuComponentTextWithShadowFlag",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)V",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-debug-key-width-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Apply the same Sculk font to the exact 26.4 debug or tab layout and rendering call.",
+      "targetClass": "net/minecraft/client/gui/components/debug/DebugGroupContents.class",
+      "methodName": "lambda$extract$0",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/Font;Lcom/mojang/datafixers/util/Pair;)I",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/Font",
+      "expectedInvokeName": "width",
+      "expectedInvokeDescriptor": "(Ljava/lang/String;)I",
+      "expectedInvokeOffset": 8,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuDebugTextWidth",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/Font;Ljava/lang/String;)I",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-debug-group-title-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Apply the same Sculk font to the exact 26.4 debug or tab layout and rendering call.",
+      "targetClass": "net/minecraft/client/gui/components/debug/DebugGroupContents.class",
+      "methodName": "extract",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/client/gui/Font;Lnet/minecraft/client/gui/components/debug/DebugColumn$Side;I)Lnet/minecraft/client/renderer/Rect2i;",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/GuiGraphicsExtractor",
+      "expectedInvokeName": "text",
+      "expectedInvokeDescriptor": "(Lnet/minecraft/client/gui/Font;Ljava/lang/String;IIIZ)V",
+      "expectedInvokeOffset": 589,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuDebugText",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;Ljava/lang/String;IIIZ)V",
+      "allowRepeatedTarget": true
+    },
+    {
+      "id": "client-menu-tab-underline-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Render vanilla tab labels, including Create World Game, World, and More, with the embedded MinecraftFive-Regular face.",
+      "targetClass": "net/minecraft/client/gui/components/tabs/MenuTabBar$MenuTabButton.class",
+      "methodName": "extractFocusUnderline",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;I)V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/components/tabs/MenuTabBar$MenuTabButton",
+      "expectedInvokeName": "getMessage",
+      "expectedInvokeDescriptor": "()Lnet/minecraft/network/chat/Component;",
+      "expectedInvokeOffset": 2,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuTabLabel",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/components/tabs/MenuTabBar$MenuTabButton;)Lnet/minecraft/network/chat/Component;"
+    },
+    {
+      "id": "client-friends-tab-label-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Render vanilla tab labels, including Create World Game, World, and More, with the embedded MinecraftFive-Regular face.",
+      "targetClass": "net/minecraft/client/gui/screens/friends/FriendsOverlayTabButton.class",
+      "methodName": "renderLabel",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/ActiveTextCollector;)V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/screens/friends/FriendsOverlayTabButton",
+      "expectedInvokeName": "getMessage",
+      "expectedInvokeDescriptor": "()Lnet/minecraft/network/chat/Component;",
+      "expectedInvokeOffset": 51,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuFriendsTabLabel",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/screens/friends/FriendsOverlayTabButton;)Lnet/minecraft/network/chat/Component;"
+    },
+    {
+      "id": "client-friends-tab-underline-font",
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Render vanilla tab labels, including Create World Game, World, and More, with the embedded MinecraftFive-Regular face.",
+      "targetClass": "net/minecraft/client/gui/screens/friends/FriendsOverlayTabButton.class",
+      "methodName": "renderFocusUnderline",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;I)V",
+      "expectedInvokeOpcode": "invokevirtual",
+      "expectedInvokeOwner": "net/minecraft/client/gui/screens/friends/FriendsOverlayTabButton",
+      "expectedInvokeName": "getMessage",
+      "expectedInvokeDescriptor": "()Lnet/minecraft/network/chat/Component;",
+      "expectedInvokeOffset": 2,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuFriendsTabLabel",
+      "replacementStaticDescriptor": "(Lnet/minecraft/client/gui/screens/friends/FriendsOverlayTabButton;)Lnet/minecraft/network/chat/Component;"
+    },
+    {
+      "id": "client-debug-line-background-width",
+      "allowRepeatedTarget": true,
+      "type": "bytecodeReplaceExactInvoke",
+      "description": "Measure the complete debug line with the same live font used for its text, including the stream method-reference path.",
+      "targetClass": "net/minecraft/client/gui/components/debug/DebugGroupContents.class",
+      "methodName": "extract",
+      "methodDescriptor": "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/client/gui/Font;Lnet/minecraft/client/gui/components/debug/DebugColumn$Side;I)Lnet/minecraft/client/renderer/Rect2i;",
+      "expectedInvokeOpcode": "invokeinterface",
+      "expectedInvokeOwner": "java/util/stream/Stream",
+      "expectedInvokeName": "mapToInt",
+      "expectedInvokeDescriptor": "(Ljava/util/function/ToIntFunction;)Ljava/util/stream/IntStream;",
+      "expectedInvokeOffset": 20,
+      "replacementStaticOwner": "io/sculk/overlay/client/ui/SculkMenuTypography",
+      "replacementStaticName": "menuDebugLineWidths",
+      "replacementStaticDescriptor": "(Ljava/util/stream/Stream;Ljava/util/function/ToIntFunction;)Ljava/util/stream/IntStream;"
+    }
+  ],
+  "removedSteps": [
+    "brand-client-debug-server-label",
+    "client-positioned-item-tooltip-font"
+  ]
+}

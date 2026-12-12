@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "sculkVersion": "1.0.0",
+  "targets": ["client", "server"],
+  "terminology": {
+    "implementationReady": "The Sculk 1.0.0 MVP implementation is present in source; this does not assert a successful build, passing tests, behavioural validation, publication, or public usability.",
+    "builds": "Runtime assembly and required structural verification passed for one exact content-addressed validation identity.",
+    "automatedTestsPassed": "The required automated suite passed for one exact content-addressed source identity.",
+    "validated": "The exact runtime identified by a successful automated result also passed the required manual behavioural smoke checks.",
+    "published": "Verified Java/source artefacts were published through an owner-approved release process.",
+    "publiclyUsable": "Published artefacts were retrieved and verified through the documented installation path."
+  },
+  "versions": {
+    "26.1": {
+      "preview": false,
+      "officialSourceVersion": "26.1",
+      "client": {"status": "inspected", "evidenceIdentitySha256": null},
+      "server": {"status": "inspected", "evidenceIdentitySha256": null}
+    },
+    "26.1.1": {
+      "preview": false,
+      "officialSourceVersion": "26.1.1",
+      "client": {"status": "inspected", "evidenceIdentitySha256": null},
+      "server": {"status": "inspected", "evidenceIdentitySha256": null}
+    },
+    "26.1.2": {
+      "preview": false,
+      "officialSourceVersion": "26.1.2",
+      "client": {"status": "inspected", "evidenceIdentitySha256": null},
+      "server": {"status": "inspected", "evidenceIdentitySha256": null}
+    },
+    "26.2": {
+      "preview": false,
+      "officialSourceVersion": "26.2",
+      "client": {"status": "inspected", "evidenceIdentitySha256": null},
+      "server": {"status": "inspected", "evidenceIdentitySha256": null}
+    },
+    "26.3": {
+      "preview": false,
+      "officialSourceVersion": "26.3",
+      "client": {"status": "inspected", "evidenceIdentitySha256": null},
+      "server": {"status": "inspected", "evidenceIdentitySha256": null}
+    },
+    "26.4": {
+      "preview": false,
+      "officialSourceVersion": "26.4",
+      "client": {"status": "inspected", "evidenceIdentitySha256": null},
+      "server": {"status": "inspected", "evidenceIdentitySha256": null}
+    }
+  },
+  "notes": [
+    "Static inspection is not a successful build, boot, automated test result, manual validation, publication, or public-usability claim.",
+    "All current targets are conservatively inspected only because no content-addressed build or behavioural evidence is recorded for the exact current source state.",
+    "The manual smoke evidence catalogue is empty; historical observations are stale and cannot satisfy a current validation or release gate.",
+    "Installer supported and recommended values select configured stable targets and do not assert behavioural validation or public availability."
+  ]
+}

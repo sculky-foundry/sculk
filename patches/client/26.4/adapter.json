@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "expectedResolvedPatchContractSha256": "4a0650bc604664a5eacf1237ae0150647d23329900725d9c1cc9af88317b476e",
+  "overlaySourceRoots": [
+    "overlays/shared-client-core/src/main/java",
+    "overlays/shared-client/src/main/java/io/sculk/overlay/chat/SculkChatFormatting.java",
+    "overlays/shared-client/src/main/java/io/sculk/overlay/client/render/SculkDistantEdgeGPUProofGate.java",
+    "overlays/shared-client/src/main/java/io/sculk/overlay/client/render/SculkWorldSupersamplingOption.java",
+    "overlays/shared-client/src/main/java/io/sculk/overlay/client/branding/SculkServerBrandDisplay.java",
+    "overlays/shared-client/src/main/java/io/sculk/overlay/client/chunk/SculkClientChunkDecodePipeline.java",
+    "overlays/shared-client/src/main/java/io/sculk/overlay/client/resource/SculkClientResourceNamespaces.java",
+    "overlays/shared-client/src/main/java/io/sculk/overlay/client/runtime/SculkClientCapabilities.java",
+    "overlays/shared-client/src/main/java/io/sculk/overlay/client/runtime/SculkClientRuntimeBootstrap.java",
+    "overlays/shared-client/src/main/java/io/sculk/overlay/client/runtime/SculkClientRuntimeContext.java",
+    "overlays/shared-client/src/main/java/io/sculk/overlay/client/ui/SculkMenuGroupHeaderWidget.java",
+    "overlays/shared-client/src/main/java/io/sculk/overlay/client/ui/SculkMouseFocus.java",
+    "overlays/shared-client/src/main/java/net/minecraft/client/SculkOptionValueSets.java",
+    "overlays/adapters/client/active-text/with-parameters/src/main/java",
+    "overlays/adapters/client/advancement/display-info-record/src/main/java",
+    "overlays/client/26.4/src/main/java",
+    "overlays/adapters/client/chunk/packet-data/src/main/java",
+    "overlays/adapters/client/window-icon/pack-metadata-resources/src/main/java",
+    "overlays/adapters/client/mesh/section-task-boolean-cancellation-queue/src/main/java"
+  ],
+  "render": {
+    "rendererApi": "renderpearl-minecraft-pipeline",
+    "backendIdentity": "unknown",
+    "shaderDialects": [
+      "glsl-150",
+      "glsl-330"
+    ],
+    "features": {
+      "world-supersampling": "experimental",
+      "distant-rendering": "experimental",
+      "terrain-texture-sampling": "experimental",
+      "extended-distance-section-fade": "unsupported"
+    }
+  },
+  "overlayAbi": {
+    "screenAccess": "gui-screen-method",
+    "chunkPacketAccessor": "chunk-data",
+    "windowIconResources": "pack-metadata-resources",
+    "meshQueue": "section-task-boolean-cancellation-queue"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "publicTargets": ["client", "server"],
+  "ownerThreadRule": "Live Minecraft state may only be mutated on its documented owner thread.",
+  "workerRule": "Worker activity may operate only on immutable, copied, detached, or explicitly worker-owned inputs.",
+  "commitRule": "Worker results must cross a deterministic owner-thread commit boundary.",
+  "detachedBatchOwnerWaitDeadlineMillis": 50,
+  "detachedBatchDeadlineBasis": "One nominal 20 TPS server tick.",
+  "detachedBatchTimeoutRule": "Cancel every unfinished future, open the parallel-lane circuit breaker, and use only a complete pure owner-thread fallback result."
+}
