@@ -8,7 +8,26 @@ import {
   assertCommitMessage, assertPublishablePath, verifyIndexPublicationBoundary, verifyPublicationHistory
 } from "../../scripts/git-workflow.mjs";
 
-test("commit messages express a scoped change and explain breaking behaviour", () => {
+test("plain commit titles start with a capitalised verb and omit the final full stop", () => {
+  for (const title of [
+    "Release batch permits before returning results",
+    "Resolve test paths and retry transient Gradle downloads",
+    "Use capitalised imperative commit titles",
+    "Fix " + "x".repeat(68)
+  ]) {
+    assert.equal(assertCommitMessage(title), title);
+    assert.equal(assertCommitMessage(title + "\r\n\r\nExplain the change.\r\n"), title);
+  }
+  for (const message of [
+    "release batch permits", "RELEASE batch permits", "Release", "Release batch permits.",
+    "Release batch permits ", "Release batch permits\nBody", "Update files", "Fix bugs",
+    "Fix " + "x".repeat(69), "Fix(unknown): preserve outputs"
+  ]) {
+    assert.throws(() => assertCommitMessage(message), { code: "SCULK_GIT_POLICY" }, message);
+  }
+});
+
+test("scoped commit messages still explain breaking behaviour", () => {
   for (const message of ["fix(installer): preserve retained runtime outputs", "feat(installer)!: change server destinations\n\nBREAKING CHANGE: servers now use the user directory"]) {
     assert.equal(assertCommitMessage(message), message.split("\n")[0]);
   }

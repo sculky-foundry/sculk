@@ -71,17 +71,23 @@ function validWorkBranch(branch) {
 export function assertCommitMessage(message) {
   const lines = message.replaceAll("\r\n", "\n").replace(/\n+$/u, "").split("\n");
   const subject = lines[0];
-  const match = /^([a-z]+)\(([a-z]+)\)(!)?: ([a-z][\x20-\x7e]+)$/u.exec(subject);
-  requirePolicy(match && PUBLICATION_POLICY.commitTypes.includes(match[1])
-    && PUBLICATION_POLICY.commitScopes.includes(match[2]),
-  "Use type(scope): imperative English summary; see docs/development/CHANGE-CONVENTIONS.md.");
+  const scoped = /^([a-z]+)\(([a-z]+)\)(!)?: ([a-z][\x20-\x7e]+)$/u.exec(subject);
+  if (scoped) {
+    requirePolicy(PUBLICATION_POLICY.commitTypes.includes(scoped[1])
+      && PUBLICATION_POLICY.commitScopes.includes(scoped[2]),
+    "Use a recognised commit type and scope; see docs/development/CHANGE-CONVENTIONS.md.");
+  } else {
+    requirePolicy(/^[A-Z][a-z]+(?:-[a-z]+)* [\x21-\x7e][\x20-\x7e]*$/u.test(subject),
+      "Start the commit title with a capitalised imperative verb followed by the change.");
+  }
+  const summary = scoped?.[4] ?? subject;
   requirePolicy(subject.length <= PUBLICATION_POLICY.maximumSubjectLength
-    && !/[.\s]$/u.test(subject) && match[4].split(/\s+/u).length >= 2,
+    && !/[.\s]$/u.test(subject) && summary.split(/\s+/u).length >= 2,
   "Commit subject must be concise (at most 72 characters), specific, and have no trailing period.");
-  requirePolicy(!/^(?:wip|update files|fix bugs|make changes|misc changes)$/u.test(match[4]),
+  requirePolicy(!/^(?:wip|update files|fix bugs|make changes|misc changes)$/iu.test(summary),
     "Describe the observable change instead of a placeholder summary.");
   requirePolicy(lines.length === 1 || lines[1] === "", "Separate the commit body with a blank line.");
-  requirePolicy(!match[3] || lines.some(line => /^BREAKING CHANGE: \S/u.test(line)),
+  requirePolicy(!scoped?.[3] || lines.some(line => /^BREAKING CHANGE: \S/u.test(line)),
     "A breaking subject requires a BREAKING CHANGE explanation in the body.");
   return subject;
 }

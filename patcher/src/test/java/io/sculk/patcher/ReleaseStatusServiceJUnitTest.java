@@ -31,6 +31,8 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 @Tag("unit")
 @Timeout(value = 60, unit = TimeUnit.SECONDS)
@@ -43,33 +45,28 @@ final class ReleaseStatusServiceJUnitTest {
     @TempDir
     Path tempRoot;
 
-    @Test
-    void exactAdapterCapabilitiesRemainScopedToTheirMinecraftVersion() throws Exception {
+    @ParameterizedTest(name = "{0}: exact client adapter capabilities")
+    @CsvSource({"26.2, false", "26.3, true"})
+    void exactAdapterCapabilitiesRemainScopedToTheirMinecraftVersion(
+        final String version,
+        final boolean experimentalMode
+    ) throws Exception {
         Path workspace = Path.of(".").toAbsolutePath().normalize();
-        ReleaseStatusService service = service(workspace);
-
-        ReleaseStatusResult stable = service.evaluate(new ReleaseStatusRequest(
-            "26.2",
+        ReleaseStatusResult result = service(workspace).evaluate(new ReleaseStatusRequest(
+            version,
             RuntimeTarget.CLIENT,
-            false,
+            experimentalMode,
             workspace,
-            this.tempRoot.resolve("stable-minecraft")
-        ));
-        ReleaseStatusResult preview = service.evaluate(new ReleaseStatusRequest(
-            "26.3",
-            RuntimeTarget.CLIENT,
-            true,
-            workspace,
-            this.tempRoot.resolve("preview-minecraft")
+            this.tempRoot.resolve("minecraft")
         ));
 
-        assertEquals(PREVIEW_RENDER_CAPABILITIES, previewRenderCapabilities(stable.capabilities()));
-        assertEquals(PREVIEW_RENDER_CAPABILITIES, previewRenderCapabilities(preview.capabilities()));
-        assertEquals(PREVIEW_RENDER_CAPABILITIES, previewRenderCapabilities(reportCapabilities(stable.reportPath())));
-        assertEquals(
-            PREVIEW_RENDER_CAPABILITIES,
-            previewRenderCapabilities(reportCapabilities(preview.reportPath()))
-        );
+        assertEquals(version, result.version());
+        assertEquals(PREVIEW_RENDER_CAPABILITIES, previewRenderCapabilities(result.capabilities()));
+        var report = JSONParser.parse(Files.readString(result.reportPath())).asObject();
+        assertEquals(version, report.requiredString("version"));
+        assertEquals(result.capabilities(), report.requiredArray("capabilities").values().stream()
+            .map(JSONValue::asString)
+            .toList());
     }
 
     @Test
@@ -159,16 +156,6 @@ final class ReleaseStatusServiceJUnitTest {
             pathValidator,
             Clock.fixed(Instant.parse("2026-08-13T00:00:00Z"), ZoneOffset.UTC)
         );
-    }
-
-    private static List<String> reportCapabilities(final Path report) throws Exception {
-        return JSONParser.parse(Files.readString(report))
-            .asObject()
-            .requiredArray("capabilities")
-            .values()
-            .stream()
-            .map(JSONValue::asString)
-            .toList();
     }
 
     private static Set<String> previewRenderCapabilities(final List<String> capabilities) {

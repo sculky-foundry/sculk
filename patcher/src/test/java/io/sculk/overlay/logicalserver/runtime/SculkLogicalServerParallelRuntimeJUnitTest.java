@@ -217,6 +217,26 @@ final class SculkLogicalServerParallelRuntimeJUnitTest {
     }
 
     @Test
+    void completedBatchesReturnTheirPermitsBeforeTheOwnerResumes() {
+        SculkLogicalServerParallelRuntime runtime =
+            runtime("batch-admission", 2, 4, Duration.ofSeconds(1).toNanos());
+        try {
+            for (int attempt = 0; attempt < 2_000; attempt++) {
+                await(() -> runtime.canPrepareDetachedBatch(1));
+                List<Integer> result = runtime.prepareDetachedBatch(
+                    "quick-batch",
+                    List.of(() -> 42),
+                    () -> List.of(-1)
+                );
+                assertEquals(0, runtime.inFlightTaskCount());
+                assertEquals(List.of(42), result);
+            }
+        } finally {
+            runtime.close();
+        }
+    }
+
+    @Test
     void detachedBatchDeadlineCancelsTheWorkerAndUsesOnlyTheCompleteOwnerFallback() throws Exception {
         Thread ownerThread = Thread.currentThread();
         CountDownLatch workerStarted = new CountDownLatch(1);

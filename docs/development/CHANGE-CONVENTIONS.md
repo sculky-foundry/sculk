@@ -6,9 +6,25 @@ The machine-readable vocabulary is [publication-policy.json](../../manifests/pub
 
 ## Commit messages
 
-Use `type(scope): imperative English summary`, at most 72 characters. Start the
-summary with a lowercase verb, name the affected behaviour, and omit the final
-period. Use printable ASCII in the subject for consistent tooling.
+Use a short English title in the imperative. Start with a capitalised verb,
+describe the specific change and omit the final full stop. Use printable ASCII
+and keep the title within 72 characters.
+
+```text
+Release batch permits before returning results
+Resolve test paths and retry transient Gradle downloads
+```
+
+A single line is enough when the title explains the change. For extra context,
+leave a blank line before the body and explain the problem, compatibility
+impact, checks performed and any material gaps. Avoid vague titles such as
+`Update files`, `Fix bugs` and `WIP`.
+
+### Scoped alternative
+
+The validator also accepts `type(scope): imperative English summary`. Start the
+summary after the prefix with a lowercase verb. The same length limit applies
+to the entire title.
 
 | Type | Use |
 | --- | --- |
@@ -35,14 +51,11 @@ feat(installer): install all versions with launcher profiles
 docs(policy): define publication boundaries and file dates
 ```
 
-Write a concise body separated by a blank line. Explain the problem, the
-observable change and any compatibility impact. State which checks ran and
-identify any material gaps. Match the subject and body to the final staged
-diff. A breaking public
-contract uses `!`, for example `feat(installer)!: change server destinations`,
-and requires a `BREAKING CHANGE: ...` explanation and migration guidance.
-Do not describe a behaviour change as a refactor. Avoid `update files`, `fix bugs`,
-`WIP`, incidental dates, and unrelated changes grouped solely for convenience.
+For a breaking public contract, use `!` in the scoped form, for example
+`feat(installer)!: change server destinations`, and include a
+`BREAKING CHANGE: ...` explanation and migration guidance in the body.
+
+### Validation
 
 Validate an existing UTF-8 message file without creating a commit:
 
@@ -50,8 +63,8 @@ Validate an existing UTF-8 message file without creating a commit:
 node scripts/git-workflow.mjs validate-message path/to/commit-message.txt
 ```
 
-Validation checks the grammar and vocabulary. Review still establishes whether
-the English imperative and claimed behaviour accurately describe the diff.
+Validation checks the title format and any type and scope. Review the opening
+verb for imperative mood and check that the title accurately describes the diff.
 Existing history is not renamed to fit this convention.
 
 ## Branch names and promotion

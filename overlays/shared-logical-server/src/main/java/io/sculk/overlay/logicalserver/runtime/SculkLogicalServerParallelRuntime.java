@@ -974,9 +974,25 @@ public final class SculkLogicalServerParallelRuntime implements AutoCloseable {
             super(preparation::get);
         }
 
+        // FutureTask can wake get() callers before done() runs. Return capacity
+        // before publishing a result or failure, even if cancellation races us.
+        @Override
+        protected void set(final T value) {
+            this.releaseAdmission();
+            super.set(value);
+        }
+
+        @Override
+        protected void setException(final Throwable failure) {
+            this.releaseAdmission();
+            super.setException(failure);
+        }
+
         @Override
         protected void done() {
-            this.releaseAdmission();
+            if (this.isCancelled()) {
+                this.releaseAdmission();
+            }
         }
 
         @Override
