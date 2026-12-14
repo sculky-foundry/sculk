@@ -13,13 +13,13 @@ Sculk is a custom client and dedicated server for **Minecraft Java Edition**. It
 | 26.1.1 | Release | CLIENT, SERVER |
 | 26.1 | Release | CLIENT, SERVER |
 
-**Latest update** · 10 December 2026
+**Latest update** · 14 December 2026
 
-**Latest change** · Fixed the alignment of item counts such as `11` and `21` in inventory slots and the hotbar.
+**Latest change** · Added the development roadmap covering levels 00–10.
 
 **Availability** · You can build Sculk from source for any version in the table. Local builds do not establish gameplay validation. See [validation status](docs/public/RELEASE-VALIDATION.md) for platform coverage and remaining checks.
 
-[Install the client](#install-the-client) · [Run a server](#run-a-server) · [Documentation](docs/README.md)
+[Install the client](#install-the-client) · [Run a server](#run-a-server) · [Roadmap](#development-roadmap) · [Documentation](docs/README.md)
 
 </div>
 
@@ -37,6 +37,22 @@ Sculk is a custom client and dedicated server for **Minecraft Java Edition**. It
 - **Instance management.** Each installation includes a launch script, checksums and a record of the files Sculk manages. Reinstalling preserves the world, server properties, operators and allowlist.
 
 Singleplayer and LAN games already include the server-side chunk improvements. Install SERVER only to host a separate instance.
+
+## Development roadmap
+
+| Level | Focus | Scope |
+|:---:|---|---|
+| 00 | Project foundations | Architecture diagrams, public roadmap, issue templates and architecture decision records |
+| 01 | Runtime metrics | TPS, MSPT, tick duration percentiles and worker utilisation |
+| 02 | Performance profiling | Custom Java Flight Recorder events and automated flame graphs |
+| 03 | Benchmark suite | Reproducible client and server benchmarks, regression testing and public performance comparisons |
+| 04 | JVM optimisation | Generational ZGC evaluation, AppCDS and startup optimisation |
+| 05 | Concurrency safety | Concurrency stress testing, systematic fuzzing and static ownership analysis |
+| 06 | Deterministic simulation | World state hashing, cross-thread determinism testing, simulation recording and replay |
+| 07 | Adaptive parallel runtime | Dynamic worker scaling, work-stealing, lock-free queues, cache efficiency and vectorisation |
+| 08 | World storage | Batched region file writes, incremental world snapshots and recovery verification |
+| 09 | Runtime diagnostics | Diagnostic dashboard, spatial performance monitoring and world activity heatmaps |
+| 10 | World simulation | Entity packet optimisation, regional entity tracking, parallel world generation, lighting improvements and lag isolation |
 
 ## Getting started
 
