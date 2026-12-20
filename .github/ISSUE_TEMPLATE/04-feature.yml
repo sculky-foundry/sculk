@@ -1,0 +1,42 @@
+name: Request a feature
+description: Describe a use case and the improvement you would like to see.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a short title starting with a verb. Aim for 72 characters or fewer and omit the final full stop.
+        Example: **Show tick duration percentiles in the server report**
+
+        **Reports are public.** For vulnerabilities, unsafe installation or possible world corruption,
+        follow the [security policy](https://github.com/sculky-foundry/sculk/blob/main/SECURITY.md) instead.
+        Remove personal data, tokens, server addresses and local paths. Never attach worlds, launcher profiles or Minecraft JARs.
+  - type: dropdown
+    id: target
+    attributes:
+      label: Sculk target
+      description: Choose CLIENT for singleplayer and LAN hosting. Select both if the issue spans both targets.
+      multiple: true
+      options:
+        - CLIENT
+        - SERVER
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired behaviour
+      description: Describe a practical example and how you would tell that the change works.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and constraints
+      description: Mention any workarounds, compatibility concerns or settings that should remain unchanged.

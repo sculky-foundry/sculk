@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Review the security policy
+    url: https://github.com/sculky-foundry/sculk/blob/main/SECURITY.md
+    about: Read the private reporting guidance before sharing security or world corruption concerns.

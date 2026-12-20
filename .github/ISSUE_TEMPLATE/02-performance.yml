@@ -1,0 +1,63 @@
+name: Report a performance regression
+description: Report a measurable slowdown or an increase in resource use.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a short title starting with a verb. Aim for 72 characters or fewer and omit the final full stop.
+        Example: **Reduce frame time spikes when loading chunks**
+
+        **Reports are public.** For vulnerabilities, unsafe installation or possible world corruption,
+        follow the [security policy](https://github.com/sculky-foundry/sculk/blob/main/SECURITY.md) instead.
+        Remove personal data, tokens, server addresses and local paths. Never attach worlds, launcher profiles or Minecraft JARs.
+  - type: dropdown
+    id: target
+    attributes:
+      label: Sculk target
+      description: Choose CLIENT for singleplayer and LAN hosting. Select both if the issue spans both targets.
+      multiple: true
+      options:
+        - CLIENT
+        - SERVER
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Give the exact Minecraft version and Sculk release or commit. Include the channel if using a Preview build.
+    validations:
+      required: true
+  - type: input
+    id: baseline
+    attributes:
+      label: Comparison baseline
+      description: Which earlier Sculk build or vanilla Minecraft version did you compare against? State if you have no baseline yet.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Test environment
+      description: Include the OS, CPU, RAM, Java version and heap size. For CLIENT, add GPU, graphics driver and resolution.
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Workload and reproduction steps
+      description: Describe the scene, player count, render and simulation distances, warm-up and measurement duration. Note any settings that changed between runs.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Measurements
+      description: Give comparable before and after results with units where available. Examples include frame time, FPS, TPS, tick duration or memory use. Describe any spikes and how often they occur.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence
+      description: Include a short redacted error excerpt or sanitised screenshot if useful.

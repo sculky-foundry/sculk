@@ -1,0 +1,63 @@
+name: Report a compatibility issue
+description: Report a problem specific to a version, platform or configuration.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a short title starting with a verb. Aim for 72 characters or fewer and omit the final full stop.
+        Example: **Restore LAN hosting on Minecraft 26.4**
+
+        **Reports are public.** For vulnerabilities, unsafe installation or possible world corruption,
+        follow the [security policy](https://github.com/sculky-foundry/sculk/blob/main/SECURITY.md) instead.
+        Remove personal data, tokens, server addresses and local paths. Never attach worlds, launcher profiles or Minecraft JARs.
+  - type: dropdown
+    id: target
+    attributes:
+      label: Sculk target
+      description: Choose CLIENT for singleplayer and LAN hosting. Select both if the issue spans both targets.
+      multiple: true
+      options:
+        - CLIENT
+        - SERVER
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Give the exact Minecraft version and Sculk release or commit. Include the channel if using a Preview build.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the operating system, Java version and game mode. For installation issues, include the JDK version.
+    validations:
+      required: true
+  - type: textarea
+    id: affected
+    attributes:
+      label: Affected configuration
+      description: Identify the launcher, driver, hardware, resource pack or other component involved and its exact version.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a fresh session and list the actions in order. Include relevant settings and how often the issue occurs.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: Expected and observed behaviour
+      description: Describe what should work and what goes wrong. If you have a working configuration, explain what differs.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence
+      description: Include a short redacted error excerpt or sanitised screenshot if useful.

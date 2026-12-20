@@ -21,6 +21,7 @@ The [main README](../README.md) is the public product entry point. Documents her
 - [Owned asset package](internal/ASSET-PACKAGE.md)
 - [Release Radar](internal/RELEASE-RADAR.md)
 - [Runtime architecture](internal/RUNTIME-ARCHITECTURE.md)
+- [Architecture decision records](architecture/decisions/README.md)
 - [Public API and extension boundaries](internal/API-BOUNDARIES.md)
 - [Messages, Atlas, and Diagnostics architecture decision](internal/MESSAGES-ATLAS-DIAGNOSTICS.md)
 - [Exact Minecraft adapters](internal/MINECRAFT-ADAPTERS.md)
