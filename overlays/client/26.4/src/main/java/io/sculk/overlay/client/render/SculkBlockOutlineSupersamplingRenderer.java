@@ -37,9 +37,9 @@ final class SculkBlockOutlineSupersamplingRenderer {
     private static final int UNIFORM_SIZE = (HEADER_VECTORS + MAX_SEGMENTS * 3) * 16;
     private static final float MINIMUM_CLIP_W = 0.01F;
     private static final double EDGE_EPSILON = 0.000001;
-    private static final Identifier SCREEN_QUAD_SHADER_ID = Identifier.fromNamespaceAndPath(
+    private static final Identifier SCREEN_TRIANGLE_SHADER_ID = Identifier.fromNamespaceAndPath(
         "minecraft",
-        "core/screenquad"
+        "core/screentriangle"
     );
     private static final Identifier PIPELINE_ID = Identifier.fromNamespaceAndPath(
         "sculk",
@@ -459,7 +459,7 @@ final class SculkBlockOutlineSupersamplingRenderer {
         if (pipeline == null) {
             RenderPipeline.Builder builder = RenderPipeline.builder()
                 .withLocation(PIPELINE_ID)
-                .withVertexShader(SCREEN_QUAD_SHADER_ID)
+                .withVertexShader(SCREEN_TRIANGLE_SHADER_ID)
                 .withFragmentShader(SHADER_ID)
                 .withShaderDefine("SCULK_REVERSE_DEPTH")
                 .withBindGroupLayout(BindGroupLayouts.PROJECTION)

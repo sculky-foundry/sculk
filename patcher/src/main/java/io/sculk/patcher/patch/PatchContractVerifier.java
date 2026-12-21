@@ -114,6 +114,7 @@ final class PatchContractVerifier {
             case "aload_1" -> 0x2B;
             case "aload_2" -> 0x2C;
             case "aload_3" -> 0x2D;
+            case "return" -> 0xB1;
             case "getstatic" -> 0xB2;
             case "invokestatic" -> 0xB8;
             case "invokevirtual" -> 0xB6;

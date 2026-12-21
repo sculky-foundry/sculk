@@ -30,9 +30,9 @@ import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
 public final class SculkWorldSupersamplingRuntime {
-    private static final Identifier SCREEN_QUAD_SHADER_ID = Identifier.fromNamespaceAndPath(
+    private static final Identifier SCREEN_TRIANGLE_SHADER_ID = Identifier.fromNamespaceAndPath(
         "minecraft",
-        "core/screenquad"
+        "core/screentriangle"
     );
     private static final Identifier PIPELINE_ID = Identifier.fromNamespaceAndPath(
         "sculk",
@@ -320,7 +320,7 @@ public final class SculkWorldSupersamplingRuntime {
         if (pipeline == null) {
             pipeline = RenderPipeline.builder()
                 .withLocation(PIPELINE_ID)
-                .withVertexShader(SCREEN_QUAD_SHADER_ID)
+                .withVertexShader(SCREEN_TRIANGLE_SHADER_ID)
                 .withFragmentShader(FRAGMENT_SHADER_ID)
                 .withBindGroupLayout(BindGroupLayouts.PROJECTION)
                 .withBindGroupLayout(BindGroupLayouts.IN_SAMPLER)

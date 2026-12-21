@@ -25,6 +25,32 @@ import org.junit.jupiter.api.Timeout;
 @Timeout(value = 10, unit = TimeUnit.SECONDS)
 final class SculkLogicalServerParallelRuntimeJUnitTest {
     @Test
+    void workerTimeIncludesBothBatchesAndIndividualPreparations() {
+        var runtime = runtime("worker-time", 1, 4, Duration.ofSeconds(2).toNanos());
+        long batchTime;
+        try {
+            List<Integer> results = runtime.prepareDetachedBatch("batch", List.of(() -> {
+                long start = System.nanoTime();
+                await(() -> System.nanoTime() != start);
+                return 1;
+            }), List::of);
+            assertEquals(List.of(1), results);
+            batchTime = runtime.detachedBatchWorkerAverageNanos();
+            assertTrue(batchTime > 0);
+            assertTrue(runtime.tickSummary().contains("workerBusyNanos=" + batchTime + ","));
+            runtime.submitDetached("single", () -> {
+                long start = System.nanoTime();
+                await(() -> System.nanoTime() != start);
+                return 2;
+            }, ignored -> { }, () -> { });
+            await(() -> runtime.completedPreparationCount() == 1L);
+        } finally {
+            runtime.close();
+        }
+        assertFalse(runtime.tickSummary().contains("workerBusyNanos=" + batchTime + ","));
+    }
+
+    @Test
     void preparesOffThreadAndCommitsOnOwnerThread() {
         Thread ownerThread = Thread.currentThread();
         AtomicReference<Thread> preparationThread = new AtomicReference<>();

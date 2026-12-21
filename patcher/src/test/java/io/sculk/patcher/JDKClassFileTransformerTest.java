@@ -71,6 +71,39 @@ final class JDKClassFileTransformerTest {
     }
 
     @Test
+    void tickHooksSeparatePausedAndCompletedReturns() throws Exception {
+        byte[] original = compile(this.junitRoot.resolve("tick-hooks"), "TickFixture", """
+            public final class TickFixture {
+                public static String events = "";
+                public static void begin() { events += "begin "; }
+                public static void pause() { events += "pause "; }
+                public static void work() { events += "work "; }
+                public static void finish() { events += "finish "; }
+                public static void tick(boolean paused) {
+                    if (paused) { return; }
+                    work();
+                }
+            }
+            """);
+        ClassFileHookInjector injector = new ClassFileHookInjector();
+        byte[] finish = injector.injectAtExactOffset(original, new ClassFileHookInjector.ExactOffsetHookRequest(
+            "tick", "(Z)V", Opcode.RETURN.bytecode(), 8, "TickFixture", "finish", "()V"
+        ));
+        byte[] pause = injector.injectAtExactOffset(finish, new ClassFileHookInjector.ExactOffsetHookRequest(
+            "tick", "(Z)V", Opcode.RETURN.bytecode(), 4, "TickFixture", "pause", "()V"
+        ));
+        byte[] patched = injector.injectAtMethodEntry(pause, new ClassFileHookInjector.HookRequest(
+            "tick", "(Z)V", "TickFixture", "begin", "()V"
+        ));
+        Class<?> type = define("TickFixture", patched);
+        Method tick = type.getMethod("tick", boolean.class);
+        tick.invoke(null, true);
+        tick.invoke(null, false);
+        TestSupport.assertEquals("begin pause begin work finish ", type.getField("events").get(null),
+            "each call should reach exactly its own return hook after the entry hook");
+    }
+
+    @Test
     void branchAndStackMapRelocationRemainValid() throws Exception {
         branchAndStackMapRelocationRemainValid(this.junitRoot.resolve("classfile-branch-relocation"));
     }
