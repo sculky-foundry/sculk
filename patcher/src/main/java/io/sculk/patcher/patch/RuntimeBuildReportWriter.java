@@ -535,6 +535,7 @@ final class RuntimeBuildReportWriter {
             case 0x2B -> "aload_1";
             case 0x2C -> "aload_2";
             case 0x2D -> "aload_3";
+            case 0xB1 -> "return";
             case 0x10 -> "bipush";
             case 0xB2 -> "getstatic";
             case 0xB4 -> "getfield";

@@ -132,6 +132,14 @@
       "description": "Inject the admission-aware future task owned by the shared logical-server runtime."
     },
     {
+      "id": "inject-logical-server-tick-metrics-class",
+      "type": "copyOwnedClass",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "source": "io/sculk/overlay/logicalserver/runtime/SculkServerTickMetrics.class",
+      "target": "io/sculk/overlay/logicalserver/runtime/SculkServerTickMetrics.class",
+      "description": "Inject session-owned tick duration and cadence measurements."
+    },
+    {
       "id": "inject-logical-server-adaptive-parallel-policy-class",
       "type": "copyOwnedClass",
       "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
@@ -555,6 +563,34 @@
       "hookMethodName": "startParallelRuntime",
       "hookMethodDescriptor": "()V",
       "description": "Start the active bounded parallel runtime on the dedicated server owner thread."
+    },
+    {
+      "id": "hook-server-tick-finish",
+      "type": "bytecodeHookAtOffset",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/MinecraftServer.class",
+      "methodName": "tickServer",
+      "methodDescriptor": "(Ljava/util/function/BooleanSupplier;)V",
+      "expectedOpcode": "return",
+      "expectedOffset": 274,
+      "hookClass": "io/sculk/overlay/runtime/SculkRuntimeBootstrap",
+      "hookMethodName": "finishServerTick",
+      "hookMethodDescriptor": "()V",
+      "description": "Record the completed tick before inserting the earlier pause and entry hooks."
+    },
+    {
+      "id": "hook-server-tick-pause",
+      "type": "bytecodeHookAtOffset",
+      "containerJar": "META-INF/versions/{{officialSourceVersion}}/server-{{officialSourceVersion}}.jar",
+      "targetClass": "net/minecraft/server/MinecraftServer.class",
+      "methodName": "tickServer",
+      "methodDescriptor": "(Ljava/util/function/BooleanSupplier;)V",
+      "expectedOpcode": "return",
+      "expectedOffset": 100,
+      "hookClass": "io/sculk/overlay/runtime/SculkRuntimeBootstrap",
+      "hookMethodName": "pauseServerTick",
+      "hookMethodDescriptor": "()V",
+      "description": "Exclude the paused return from tick duration and cadence."
     },
     {
       "id": "hook-server-tick-commit-drain",

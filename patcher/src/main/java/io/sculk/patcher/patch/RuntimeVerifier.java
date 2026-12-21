@@ -3,9 +3,12 @@ package io.sculk.patcher.patch;
 import io.sculk.patcher.PatcherException;
 import io.sculk.patcher.io.ClassByteSource;
 import java.io.IOException;
+import java.lang.classfile.ClassFile;
+import java.lang.classfile.constantpool.StringEntry;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,6 +45,7 @@ final class RuntimeVerifier {
                 nestedContainers
             );
         this.verifyOwnedOverlayABI(rootEntries, nestedContainers, ownedClassEntriesByScope);
+        verifyScreenShaders(rootEntries, ownedClassEntriesByScope.getOrDefault("", Set.of()));
         this.verifyAssembledRuntimeClasses(
             rootEntries,
             nestedContainers,
@@ -50,6 +54,48 @@ final class RuntimeVerifier {
             archiveWorkspace
         );
         return metadataEvidence;
+    }
+
+    static void verifyScreenShaders(
+        final Map<String, ArchiveEntryContent> entries,
+        final Set<String> ownedClasses
+    ) {
+        // The JVM can link the renderer even if the exact game JAR lacks its shader resources.
+        record Pass(String renderer, String fragment) {}
+        for (Pass pass : List.of(
+            new Pass("SculkWorldSupersamplingRuntime", "core/world_supersample_resolve"),
+            new Pass("SculkBlockOutlineSupersamplingRenderer", "core/block_outline_vector"),
+            new Pass("SculkDistantEdgePreviewFilterRuntime", "core/distant_edge_antialias")
+        )) {
+            String path = "io/sculk/overlay/client/render/" + pass.renderer() + ".class";
+            if (!ownedClasses.contains(path)) {
+                continue;
+            }
+            var model = ClassFile.of().parse(entries.get(path).readBytes(MAX_IN_MEMORY_ENTRY_BYTES));
+            Set<String> shaders = new HashSet<>();
+            for (var entry : model.constantPool()) {
+                if (entry instanceof StringEntry literal && literal.stringValue().startsWith("core/")) {
+                    shaders.add(literal.stringValue());
+                }
+            }
+            if (!shaders.remove(pass.fragment()) || shaders.size() != 1) {
+                throw new PatcherException("Unexpected screen shader identifiers for " + pass.renderer());
+            }
+            requireShader(entries, pass.renderer(), shaders.iterator().next() + ".vsh");
+            requireShader(entries, pass.renderer(), pass.fragment() + ".fsh");
+        }
+    }
+
+    private static void requireShader(
+        final Map<String, ArchiveEntryContent> entries,
+        final String renderer,
+        final String shader
+    ) {
+        String path = "assets/minecraft/shaders/" + shader;
+        ArchiveEntryContent content = entries.get(path);
+        if (content == null || content.directory() || content.source().size() == 0) {
+            throw new PatcherException("Missing or empty shader " + path + " required by " + renderer);
+        }
     }
 
     static ClassByteSource classEntrySource(final Map<String, ArchiveEntryContent> entries) {

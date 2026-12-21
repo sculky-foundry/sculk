@@ -13,9 +13,11 @@ Sculk is a custom client and dedicated server for **Minecraft Java Edition**. It
 | 26.1.1 | Release | CLIENT, SERVER |
 | 26.1 | Release | CLIENT, SERVER |
 
-**Latest update** · 20 December 2026
+**Latest update** · 21 December 2026
 
-**Latest change** · Added [issue forms](https://github.com/sculky-foundry/sculk/issues/new/choose), [runtime diagrams](docs/internal/RUNTIME-ARCHITECTURE.md) and [architecture decision records](docs/architecture/decisions/README.md).
+**Latest change** · Singleplayer worlds, LAN hosts and dedicated servers now log [TPS, MSPT, tick duration percentiles and worker utilisation](docs/internal/PARALLEL-SERVER-RUNTIME.md#tick-metrics) every minute and at shutdown. CLIENT 26.4 fixes rendering issues with supersampling, block outlines and distant edge smoothing.
+
+**Testing** · LAN tests with a second player were skipped.
 
 **Availability** · You can build Sculk from source for any version in the table. Local builds do not establish gameplay validation. See [validation status](docs/public/RELEASE-VALIDATION.md) for platform coverage and remaining checks.
 

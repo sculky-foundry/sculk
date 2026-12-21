@@ -9,7 +9,8 @@ initServer owner-thread hook
   create one session runtime
 
 tickServer owner-thread hook
-  drain contiguous prepared results by submission sequence
+  start timing, then drain contiguous prepared results by submission sequence
+  record a completed tick or exclude the paused return
 
 stopServer owner-thread hook
   reject work, invalidate generation, cancel queued preparation,
@@ -18,6 +19,57 @@ stopServer owner-thread hook
 
 The lifecycle state is `NEW -> RUNNING -> STOPPING -> STOPPED`. A wrong-thread operation, detached-preparation defect, owner-commit defect, or worker shutdown leak enters terminal `FAILED` state and preserves the first failure.
 An explicit cooperative cancellation observed after session invalidation is cancellation during shutdown, not a new runtime defect; other worker failures, including fatal errors, remain runtime defects.
+
+## Tick metrics
+
+CLIENT measures the integrated server for singleplayer and LAN hosting.
+SERVER measures the dedicated server. Joining a remote world as a client
+does not provide measurements for its server.
+
+The owner thread samples a monotonic clock at the entry and normal return of
+`tickServer`. The two exact return hooks are applied in descending bytecode
+offset order before the entry hook so each offset refers to the original code.
+The early pause return clears the recent window and breaks the interval chain.
+An exception that leaves the method contributes no completed sample.
+
+| Metric | Interpretation |
+| --- | --- |
+| `recentTps`, `averageTps` | Completed tick intervals per second over the last 20 intervals and the whole session. Includes time between calls. Rates are uncapped. |
+| `recentMspt`, `averageMspt` | Mean time inside the last 20 completed ticks and all completed ticks, in milliseconds. Includes the commit drain and excludes waits between calls. |
+| `lastMspt`, `minMspt`, `maxMspt` | Last, shortest and longest completed tick in this session. |
+| `ticksOver50ms` | Number of ticks strictly longer than the 50 ms reference budget for 20 TPS. |
+| `ticks`, `pausedCalls`, `tickIntervals` | Session counts of completed ticks, paused calls and measured intervals. |
+| `recentTicks`, `recentIntervals` | Sample counts for the two recent means. Windows use available samples during warm-up. |
+| `p95Mspt`, `p99Mspt`, `p999Mspt` | 95th, 99th and 99.9th percentiles of completed tick durations in milliseconds. |
+| `percentileSamples` | Number of ticks in the percentile window, up to 1,200. |
+| `workerBusyNanos`, `workerUtilisationPercent` | Cumulative worker task time and its percentage of total available worker time since session creation. |
+| `activeWorkers`, `queuedPreparations` | Approximate active worker count and queue depth at reporting time. Both normally reach zero at clean shutdown. |
+
+TPS needs two consecutive completions. A missing measurement appears as
+`n/a` in the log and `null` in JSON. The first completed tick after a pause
+starts a new interval chain without charging the pause to session TPS.
+
+Percentiles use the last 1,200 completed ticks, about a minute at 20 TPS.
+Paused calls add no samples and leave the earlier durations in place.
+At report time the owner sorts a copy and selects the nearest rank, rounding
+the product of sample count and percentile upwards. P95, P99 and P99.9 first
+appear at 20, 100 and 1,000 samples respectively. Before those thresholds
+the selected rank would simply be the maximum. A new session starts empty.
+
+Worker utilisation divides the elapsed time spent in finished worker tasks
+by session wall time multiplied by the configured worker count. It includes
+time spent waiting inside tasks and excludes owner-thread fallbacks. A task
+in progress contributes when it exits. A pause increases elapsed session time.
+Use this measure to assess pool occupancy. For CPU use, profile the process.
+
+Look for `LOGICAL_SERVER_TICK_METRICS` on the first completed tick after
+each minute of elapsed time and `LOGICAL_SERVER_LANE_STOPPED` at clean shutdown.
+To read the final `TickMetrics` object, supply a log containing the session's
+start and stop markers. For an integrated server use `integrated-logical-server`.
+
+```powershell
+.\tools\Test-SculkLogicalServerTelemetry.ps1 -LogPath .\server.log -Component dedicated-logical-server -AsJson
+```
 
 ## Ownership
 

@@ -46,9 +46,9 @@ public final class SculkDistantEdgePreviewFilterRuntime {
         "minecraft",
         "core/distant_edge_antialias"
     );
-    private static final Identifier SCREEN_QUAD_SHADER_ID = Identifier.fromNamespaceAndPath(
+    private static final Identifier SCREEN_TRIANGLE_SHADER_ID = Identifier.fromNamespaceAndPath(
         "minecraft",
-        "core/screenquad"
+        "core/screentriangle"
     );
     private static final BindGroupLayout SAMPLERS = BindGroupLayout.builder()
         .withUniform("InSampler", UniformType.COMBINED_IMAGE_SAMPLER)
@@ -387,7 +387,7 @@ public final class SculkDistantEdgePreviewFilterRuntime {
         if (pipeline == null) {
             RenderPipeline.Builder builder = RenderPipeline.builder()
                 .withLocation(PIPELINE_ID)
-                .withVertexShader(SCREEN_QUAD_SHADER_ID)
+                .withVertexShader(SCREEN_TRIANGLE_SHADER_ID)
                 .withFragmentShader(FRAGMENT_SHADER_ID)
                 .withBindGroupLayout(BindGroupLayouts.PROJECTION)
                 .withBindGroupLayout(TEMPORAL_UNIFORM)
