@@ -11,8 +11,10 @@ import io.sculk.patcher.manifest.SupportedVersionsLoader;
 import java.lang.classfile.ClassFile;
 import java.lang.classfile.constantpool.FieldRefEntry;
 import java.lang.classfile.constantpool.MethodRefEntry;
+import java.lang.classfile.constantpool.StringEntry;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
@@ -58,14 +60,23 @@ final class Release26_4OverlayJUnitTest {
         assertTrue(logo.fields().stream().anyMatch(field -> field.fieldName().equalsString("SCULK_LOGO")
             && field.fieldType().equalsString("Lnet/minecraft/client/gui/GuiPipeline;")));
 
-        var resolve = ClassFile.of().parse(outputs.getFirst().resolve(
-            "io/sculk/overlay/client/render/SculkWorldSupersamplingRuntime.class"));
-        assertTrue(java.util.stream.StreamSupport.stream(resolve.constantPool().spliterator(), false)
-            .anyMatch(entry -> entry instanceof MethodRefEntry method
-                && method.owner().asInternalName().equals("com/mojang/blaze3d/systems/RenderSystem")
-                && method.name().equalsString("getCompiledPipeline")
-                && method.type().equalsString("(Lcom/mojang/blaze3d/pipeline/RenderPipeline;"
-                    + "Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;)"
-                    + "Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;")));
+        Path render = outputs.getFirst().resolve("io/sculk/overlay/client/render");
+        for (String renderer : List.of("SculkWorldSupersamplingRuntime", "SculkBlockOutlineSupersamplingRenderer",
+                "SculkDistantEdgePreviewFilterRuntime")) {
+            var pipeline = ClassFile.of().parse(render.resolve(renderer + ".class"));
+            assertEquals(List.of("core/screentriangle"), java.util.stream.StreamSupport
+                .stream(pipeline.constantPool().spliterator(), false)
+                .filter(StringEntry.class::isInstance)
+                .map(entry -> ((StringEntry) entry).stringValue())
+                .filter(path -> path.startsWith("core/screen"))
+                .toList(), renderer);
+            assertTrue(java.util.stream.StreamSupport.stream(pipeline.constantPool().spliterator(), false)
+                .anyMatch(entry -> entry instanceof MethodRefEntry method
+                    && method.owner().asInternalName().equals("com/mojang/blaze3d/systems/RenderSystem")
+                    && method.name().equalsString("getCompiledPipeline")
+                    && method.type().equalsString("(Lcom/mojang/blaze3d/pipeline/RenderPipeline;"
+                        + "Lcom/mojang/renderpearl/api/pipeline/RenderPassLayout$Subpass;)"
+                        + "Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;")), renderer);
+        }
     }
 }

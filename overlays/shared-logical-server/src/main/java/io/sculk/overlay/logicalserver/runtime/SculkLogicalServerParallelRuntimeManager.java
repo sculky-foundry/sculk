@@ -70,7 +70,33 @@ public final class SculkLogicalServerParallelRuntimeManager {
 
     public int drainOwnerThreadCommits() {
         SculkLogicalServerParallelRuntime current = this.activeRuntime;
-        return current == null ? 0 : current.drainOwnerThreadCommits();
+        if (current == null) {
+            return 0;
+        }
+        current.tickMetrics().begin(System.nanoTime());
+        return current.drainOwnerThreadCommits();
+    }
+
+    public void finishTick(final boolean paused) {
+        SculkLogicalServerParallelRuntime current = this.activeRuntime;
+        if (current == null) {
+            return;
+        }
+        SculkServerTickMetrics metrics = current.tickMetrics();
+        if (paused) {
+            metrics.pause();
+        } else if (metrics.finish(System.nanoTime())) {
+            SculkLogicalServerDiagnostics.info(
+                "LOGICAL_SERVER_TICK_METRICS",
+                this.component,
+                current.minecraftVersion(),
+                this.target,
+                current.ownerThread().getName(),
+                "Logical-server tick metrics",
+                "summary",
+                current.tickSummary()
+            );
+        }
     }
 
     public void stopSession() {
@@ -92,7 +118,7 @@ public final class SculkLogicalServerParallelRuntimeManager {
                 current.ownerThread().getName(),
                 "Logical-server parallel lane stopped",
                 "summary",
-                current.summary()
+                current.summary() + "," + current.tickSummary()
             );
         }
     }

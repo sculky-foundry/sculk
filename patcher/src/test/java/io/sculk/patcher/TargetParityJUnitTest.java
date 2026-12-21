@@ -176,6 +176,7 @@ final class TargetParityJUnitTest {
             "io/sculk/overlay/logicalserver/runtime/SculkAdaptiveParallelPolicy$MetricsSnapshot.class",
             "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerChunkPriority.class",
             "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerDiagnostics.class",
+            "io/sculk/overlay/logicalserver/runtime/SculkServerTickMetrics.class",
             "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime$AdmissionManagedTask.class",
             "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime.class",
             "io/sculk/overlay/logicalserver/runtime/SculkLogicalServerParallelRuntime$AdmissionFutureTask.class",
@@ -188,6 +189,8 @@ final class TargetParityJUnitTest {
         Path serverTemplate = Path.of("patches", "templates", "server-bootstrap.json");
         assertEquals(requiredClasses, copiedLogicalServerClasses(integratedTemplate));
         assertEquals(requiredClasses, copiedLogicalServerClasses(serverTemplate));
+        assertTickHooks(integratedTemplate, "net/minecraft/client/server/IntegratedServer.class", 254, 96);
+        assertTickHooks(serverTemplate, "net/minecraft/server/MinecraftServer.class", 274, 100);
         assertEquals(chunkSelectionContract(integratedTemplate), chunkSelectionContract(serverTemplate));
         assertEquals(
             chunkPacketEncodingContract(integratedTemplate),
@@ -266,6 +269,29 @@ final class TargetParityJUnitTest {
             .map(step -> step.requiredString("target"))
             .filter(target -> target.startsWith("io/sculk/overlay/logicalserver/runtime/"))
             .collect(Collectors.toUnmodifiableSet());
+    }
+
+    private static void assertTickHooks(
+        final Path template, final String owner, final int finishOffset, final int pauseOffset
+    ) throws Exception {
+        List<JSONValue.JSONObject> hooks = templateSteps(template).stream()
+            .filter(step -> step.optional("methodName").isPresent() && "tickServer".equals(step.requiredString("methodName")))
+            .toList();
+        assertEquals(
+            List.of("finishServerTick", "pauseServerTick", "drainParallelRuntime"),
+            hooks.stream().map(step -> step.requiredString("hookMethodName")).toList()
+        );
+        for (var hook : hooks) {
+            assertEquals(owner, hook.requiredString("targetClass"));
+            assertEquals("(Ljava/util/function/BooleanSupplier;)V", hook.requiredString("methodDescriptor"));
+            assertEquals(hooks.getLast().requiredString("hookClass"), hook.requiredString("hookClass"));
+            assertEquals("()V", hook.requiredString("hookMethodDescriptor"));
+        }
+        for (int i = 0; i < 2; i++) {
+            assertEquals("bytecodeHookAtOffset", hooks.get(i).requiredString("type"));
+            assertEquals("return", hooks.get(i).requiredString("expectedOpcode"));
+            assertEquals(i == 0 ? finishOffset : pauseOffset, hooks.get(i).requiredLong("expectedOffset"));
+        }
     }
 
     private static Set<String> parallelHookMethods(final Path template) throws Exception {

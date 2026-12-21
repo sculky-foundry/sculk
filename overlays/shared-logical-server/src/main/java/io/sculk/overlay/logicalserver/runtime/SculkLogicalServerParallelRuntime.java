@@ -3,6 +3,7 @@ package io.sculk.overlay.logicalserver.runtime;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.CancellationException;
@@ -35,6 +36,9 @@ public final class SculkLogicalServerParallelRuntime implements AutoCloseable {
     private final String component;
     private final String minecraftVersion;
     private final Thread ownerThread;
+    private final SculkServerTickMetrics tickMetrics = new SculkServerTickMetrics();
+    private final long sessionStartNanos = System.nanoTime();
+    private final AtomicLong preparationNanos = new AtomicLong();
     private final int workerCount;
     private final int maximumInFlightTasks;
     private final long commitBudgetNanos;
@@ -353,6 +357,26 @@ public final class SculkLogicalServerParallelRuntime implements AutoCloseable {
             this.detachedBatchOwnerWaitNanos.addAndGet(waitNanos);
             this.detachedBatchOwnerWaitMaxNanos.accumulateAndGet(waitNanos, Math::max);
         }
+    }
+
+    SculkServerTickMetrics tickMetrics() {
+        this.requireOwnerThread("tick metrics");
+        return this.tickMetrics;
+    }
+
+    String tickSummary() {
+        this.requireOwnerThread("tick summary");
+        long busy = this.preparationNanos.get() + this.detachedBatchWorkerNanos.get();
+        long elapsed = System.nanoTime() - this.sessionStartNanos;
+        return this.tickMetrics.summary()
+            + ",workerBusyNanos=" + busy
+            + ",workerUtilisationPercent=" + workerUtilisation(busy, elapsed, this.workerCount)
+            + ",activeWorkers=" + this.activeWorkerCount()
+            + ",queuedPreparations=" + this.queuedPreparationCount();
+    }
+
+    static String workerUtilisation(final long busy, final long elapsed, final int workers) {
+        return elapsed == 0 ? "n/a" : String.format(Locale.ROOT, "%.3f", 100.0 * busy / elapsed / workers);
     }
 
     public int drainOwnerThreadCommits() {
@@ -689,6 +713,7 @@ public final class SculkLogicalServerParallelRuntime implements AutoCloseable {
             this.admissionPermits.release();
             return;
         }
+        long started = System.nanoTime();
         try {
             T prepared = detachedPreparation.get();
             if (!this.accepts(taskGeneration)) {
@@ -723,6 +748,8 @@ public final class SculkLogicalServerParallelRuntime implements AutoCloseable {
                 "Sculk logical-server detached preparation failed for task " + taskId,
                 exception
             );
+        } finally {
+            this.preparationNanos.addAndGet(System.nanoTime() - started);
         }
     }
 

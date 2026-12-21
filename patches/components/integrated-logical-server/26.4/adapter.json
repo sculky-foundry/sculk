@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "expectedResolvedPatchContractSha256": "b3d23d5d0ff39138a1e3b0bed4c663242c5d07821ec453ccb6642eb21da00960",
+  "expectedResolvedPatchContractSha256": "e6ff8a1978934c2818b79278a8894c53dfe392f77c6e32b4bf6e34741aa723ae",
   "overlaySourceRoots": [
     "overlays/shared-logical-server/src/main/java",
     "overlays/shared-logical-server-minecraft/src/main/java",

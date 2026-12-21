@@ -64,6 +64,14 @@ public final class SculkIntegratedServerRuntimeBootstrap {
         PARALLEL_RUNTIME.drainOwnerThreadCommits();
     }
 
+    public static void finishServerTick() {
+        PARALLEL_RUNTIME.finishTick(false);
+    }
+
+    public static void pauseServerTick() {
+        PARALLEL_RUNTIME.finishTick(true);
+    }
+
     public static void stopParallelRuntime() {
         PARALLEL_RUNTIME.stopSession();
     }
